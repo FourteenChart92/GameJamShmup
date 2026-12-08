@@ -24,6 +24,11 @@ public class Node
 		this.localTransform = localTransform;
 	}
 	
+	public Matrix4f getLocalTransform()
+	{
+		return localTransform;
+	}
+	
 	public Matrix4f getTransform()
 	{	
 		transform = new Matrix4f(localTransform);

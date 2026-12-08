@@ -2,13 +2,13 @@ package game;
 
 import org.joml.*;
 
-public interface Path
+public abstract class Path
 {
 	double t;
 	
-	public void getTime(Vector3f pos);
+	public abstract void getTime(Vector3f pos);
 	
-	public default void updateT(double dt)
+	public void updateT(double dt)
 	{
 		t += dt;
 	}

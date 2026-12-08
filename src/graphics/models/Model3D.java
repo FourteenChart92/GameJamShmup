@@ -30,6 +30,11 @@ public class Model3D
 		return nodes.get(name);
 	}
 	
+	public String getParentNode()
+	{
+		return parentName;
+	}
+	
 	public void setAnimation(Animation animation)
 	{
 		this.animation = animation;

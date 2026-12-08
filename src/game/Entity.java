@@ -10,12 +10,13 @@ import game.three.*;
 public abstract class Entity
 {
 	boolean isAlive;
+	boolean dying;
+	double timeLeft;
 	Model3D model;
 	Vector3f pos;
 	Path path;
 	
 	Entity2D entity2d;
-	
 	Entity3D entity3d;
 	
 	public Entity(Entity2D entity2d, Entity3D entity3d, Model3D model, Path path)
@@ -42,8 +43,30 @@ public abstract class Entity
 	
 	public void update(double dt)
 	{
-		if (!isAlive) continue;
+		if (!isAlive) return;
 		
-		path.getTime(pos);
+		if(!dying)
+		{
+			updateLogic(dt);
+			entity2d.update(dt);
+			entity3d.update(dt);
+			
+			path.getTime(pos);
+			
+			entity2d.updatePos(pos);
+			entity3d.updatePos(pos);
+		}
+		else if(timeLeft > 0)
+		{
+			timeLeft -= dt;
+		}
+		else if(timeLeft <= 0)
+		{
+			stop();
+		}
+		
+		model.update(dt);
 	}
+	
+	public abstract void updateLogic(double dt);
 }

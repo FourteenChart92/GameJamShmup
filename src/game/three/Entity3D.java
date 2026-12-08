@@ -2,10 +2,13 @@ package game.three;
 
 import org.joml.*;
 
+import game.Entity;
+
 public abstract class Entity3D
 {
 	Vector3f pos;
 	Hitbox3D hitbox;
+	Entity parent;
 	
 	public Entity3D(Vector3f pos, Hitbox3D hitbox)
 	{
@@ -16,6 +19,11 @@ public abstract class Entity3D
 	public Hitbox3D getHitbox()
 	{
 		return hitbox;
+	}
+	
+	public void setParent(Entity parent)
+	{
+		this.parent = parent;
 	}
 	
 	public void update(double dt)
