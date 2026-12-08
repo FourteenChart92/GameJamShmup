@@ -150,7 +150,7 @@ public class Main
 		
 		Model3D chihiroModel = decoder.importModel("./data/models/chihirofujisaki/chihirofujisaki.rsr");
 		chihiroModel.getNode("body").setTransform(new Matrix4f().scale(0.025f, 0.025f, 0.025f));
-		//scene.addModel(chihiroModel);
+		scene.addModel(chihiroModel);
 		
 		scene.setAmbientLight(new LightColor(0.5f, 0.5f, 0.5f));
 		scene.setDirLight(new DirLight(new Vector3f(0.0f, -1.0f, 0.0f), new LightColor(0.7f, 0.7f, 0.7f), new LightColor(0.25f, 0.25f, 0.25f)));
