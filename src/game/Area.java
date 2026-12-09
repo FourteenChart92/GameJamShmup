@@ -16,10 +16,19 @@ public abstract class Area
 	EntityList enemies;
 	EntityList projectiles;
 	EntityList playerProjectiles;
+	State state;
+	
+	public enum State
+	{
+		TWO,
+		THREE
+	}
 	
 	public Area(/*shit I don't actually know what constructors to put yet*/)
 	{
-		
+		enemies = new EntityList(150);
+		projectiles = new EntityList(500);
+		playerProjectiles = new EntityList(100);
 	}
 	
 	public void update(double dt)
