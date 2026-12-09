@@ -63,7 +63,7 @@ public class EntityList
 	
 	public void addAvailableIndex(int index)
 	{
-		if(i == highestIndex - 1)
+		if(index == highestIndex - 1)
 		{
 			highestIndex -= 1;
 		}
