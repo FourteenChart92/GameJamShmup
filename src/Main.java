@@ -183,9 +183,16 @@ public class Main
 		}
 	}
 	
+	byte frameCount = 0;
+	
 	public void update(double dt)
 	{	
-		
+		frameCount++;
+	
+		if (frameCount == 120) {
+			frameCount = 0;
+			audio.playSound(snoopSound);
+		}
 	}
 	
 	public void sleep(int ms)
