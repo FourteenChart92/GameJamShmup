@@ -33,6 +33,8 @@ import graphics.lights.*;
 
 import graphics.gui.*;
 
+import audio.AudioMedium;
+
 import static org.lwjgl.glfw.Callbacks.*;
 import static org.lwjgl.glfw.GLFW.*;
 
@@ -48,6 +50,9 @@ public class Main
 	Render render;
 	Scene scene;
 	Decoder decoder;
+	
+	AudioMedium audio = new AudioMedium();
+	int snoopSound = audio.loadSound("im so mad.ogg");
 	
 	public void processInput(long window, float dt)
 	{
@@ -154,6 +159,8 @@ public class Main
 		
 		scene.setAmbientLight(new LightColor(0.5f, 0.5f, 0.5f));
 		scene.setDirLight(new DirLight(new Vector3f(0.0f, -1.0f, 0.0f), new LightColor(0.7f, 0.7f, 0.7f), new LightColor(0.25f, 0.25f, 0.25f)));
+		
+		audio.playSound(snoopSound);
 		
 		long tt = (long) (1000000000.0 / FPS);
 		double dt = (double) tt / 1000000000.0;
