@@ -16,4 +16,19 @@ public abstract class Area
 	EntityList enemies;
 	EntityList projectiles;
 	EntityList playerProjectiles;
+	
+	public Area(/*shit I don't actually know what constructors to put yet*/)
+	{
+		
+	}
+	
+	public void update(double dt)
+	{
+		
+	}
+	
+	public void updateCollision(double dt)
+	{
+		
+	}
 }
