@@ -14,6 +14,7 @@ public abstract class Entity
 	double timeLeft;
 	Model3D model;
 	Vector3f pos;
+	Vector3f rot;
 	Path path;
 	
 	Entity2D entity2d;
@@ -27,6 +28,7 @@ public abstract class Entity
 		this.path = path;
 		
 		pos = new Vector3f(0.0f);
+		rot = new Vector3f(0.0f);
 	}
 	
 	public void start() { isAlive = true; }
@@ -48,13 +50,11 @@ public abstract class Entity
 		if(!dying)
 		{
 			updateLogic(dt);
-			entity2d.update(dt);
-			entity3d.update(dt);
 			
-			path.getTime(pos);
+			path.getTime(pos, rot);
 			
-			entity2d.updatePos(pos);
-			entity3d.updatePos(pos);
+			entity2d.updatePos(pos, rot);
+			entity3d.updatePos(pos, rot);
 		}
 		else if(timeLeft > 0)
 		{

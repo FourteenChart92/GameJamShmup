@@ -2,13 +2,10 @@ package game.three;
 
 import org.joml.*;
 
-import game.Entity;
-
-public abstract class Entity3D
+public class Entity3D
 {
 	Vector3f pos;
 	Hitbox3D hitbox;
-	Entity parent;
 	
 	public Entity3D(Vector3f pos, Hitbox3D hitbox)
 	{
@@ -21,29 +18,18 @@ public abstract class Entity3D
 		return hitbox;
 	}
 	
-	public void setParent(Entity parent)
-	{
-		this.parent = parent;
-	}
-	
-	public void update(double dt)
-	{
-		updateLogic(dt);
-	}
-	
-	public void updatePos(Vector3f pos)
+	public void updatePos(Vector3f pos, Vector3f rot)
 	{
 		this.pos.x = pos.x;
 		this.pos.y = pos.y;
 		this.pos.z = pos.z;
 		
 		hitbox.pos = this.pos;
+		hitbox.rot = rot;
 	}
 	
 	public boolean colliding(Entity3D other)
 	{
 		return hitbox.colliding(other.hitbox);
 	}
-	
-	public abstract void updateLogic(double dt);
 }
