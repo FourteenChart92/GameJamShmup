@@ -22,43 +22,59 @@ public class Game
 	static Area area;
 	static AudioMedium audio;
 	
-	public static Scene getScene()
+	public static Scene scene()
 	{
 		return scene;
 	}
 	
-	public static Area getArea()
+	public static Area area()
 	{
 		return area;
 	}
 	
-	public static State getState()
+	public static State state()
 	{
 		return area.state;
 	}
 	
-	public static Decoder getDecoder()
+	public static Decoder decoder()
 	{
 		return scene.decoder;
 	}
 	
-	public static AudioMedium getAudio()
+	public static AudioMedium audio()
 	{
 		return audio;
 	}
 	
-	public static void setScene(Scene scene)
+	public static Camera camera()
 	{
-		this.scene = scene;
+		return scene.camera;
 	}
 	
-	public static void setArea(Area area)
+	public static float scroll()
 	{
-		this.area = area;
+		return area.scroll;
 	}
 	
-	public static void setAudio(AudioMedium audio)
+	public static float scrollSpeed()
 	{
-		this.audio = audio;
+		return area.scrollSpeed;
+	}
+	
+	
+	public static void setScene(Scene sscene)
+	{
+		scene = sscene;
+	}
+	
+	public static void setArea(Area aarea)
+	{
+		area = aarea;
+	}
+	
+	public static void setAudio(AudioMedium aaudio)
+	{
+		audio = audio;
 	}
 }

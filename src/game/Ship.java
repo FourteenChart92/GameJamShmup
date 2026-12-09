@@ -16,5 +16,19 @@ public abstract class Ship extends Entity
 		this.health = health;
 	}
 	
-	// add stuff for when it dies
+	public void takeDamage(int damage)
+	{
+		health -= damage;
+		
+		if(health <= 0)
+		{
+			dying = true;
+			timeLeft = 1.0;
+		}
+	}
+	
+	public int getScore()
+	{
+		return 100;
+	}
 }

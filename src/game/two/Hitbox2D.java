@@ -7,7 +7,7 @@ public class Hitbox2D
 	public Vector2f pos;
 	public float w, h, r;
 	
-	public Hitbox2D(Vector2f pos, float w, float h, float r)
+	public Hitbox2D(Vector2f pos, float r, float w, float h)
 	{
 		this.pos = pos;
 		this.w = w;

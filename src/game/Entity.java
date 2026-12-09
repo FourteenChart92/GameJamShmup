@@ -9,6 +9,7 @@ import game.three.*;
 
 public abstract class Entity
 {
+	boolean indexFreed;
 	boolean isAlive;
 	boolean dying;
 	double timeLeft;
@@ -40,6 +41,10 @@ public abstract class Entity
 	public Model3D getModel() { return model; }
 	
 	public Vector3f getPos() { return pos; }
+	
+	public Entity2D get2D() { return entity2d; }
+	
+	public Entity3D get3D() { return entity3d; }
 	
 	public void setPath(Path path) { this.path = path; }
 	

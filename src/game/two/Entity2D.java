@@ -20,11 +20,6 @@ public class Entity2D
 		return hitbox;
 	}
 	
-	public void setParent(Entity parent)
-	{
-		this.parent = parent;
-	}
-	
 	public void updatePos(Vector3f pos, Vector3f rot)
 	{
 		this.pos.x = pos.x;

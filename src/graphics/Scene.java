@@ -26,7 +26,7 @@ public class Scene
 	Map<Integer, List<RSLabel>> layers;
 	
 	LightHandler lights;
-	Decoder decoder;
+	public Decoder decoder;
 	
 	public Scene()
 	{
