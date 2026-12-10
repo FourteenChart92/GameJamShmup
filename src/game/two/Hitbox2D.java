@@ -12,9 +12,9 @@ public class Hitbox2D
 	public Hitbox2D(Vector2f pos, float r, float w, float h)
 	{
 		this.pos = pos;
+		this.r = r;
 		this.w = w;
 		this.h = h;
-		this.r = r;
 	}
 	
 	public boolean colliding(Hitbox2D other)
@@ -27,7 +27,7 @@ public class Hitbox2D
 	
 	private Vector2f[] worldCorners()
 	{
-		Vector2f[] out = new Vector2f[4];
+		Vector2f[] out = new Vector2f[4]; // A square has 4 corners
 		
 		Matrix3x2f mat = new Matrix3x2f().translate(pos.x, pos.y).rotate(r);
 		
@@ -40,7 +40,8 @@ public class Hitbox2D
 		Vector2f vec = new Vector2f();
 		
 		// Transform 
-		for (byte i = 0; i < 4; i++) {
+		for (byte i = 0; i < 4; i++)
+		{
 			vec.set(px[i], py[i]);
 			out[i] = new Vector2f(mat.transformPosition(vec));
 		}
@@ -49,8 +50,10 @@ public class Hitbox2D
 	}
 	
 	// Check for separating axes
-	private boolean sepAxis(Vector2f[] pgon, Vector2f[] other) {
-		for (int i = 0; i < 4; i++) {
+	private boolean sepAxis(Vector2f[] pgon, Vector2f[] other)
+	{
+		for (int i = 0; i < 4; i++)
+		{
 			
 			// Next index (loop at #4, not to be confused with %)
 			int ni = (i + 1) & 3;
@@ -63,15 +66,17 @@ public class Hitbox2D
 			
 			// Minimum values
 			float min1 = Float.MAX_VALUE, min2 = Float.MAX_VALUE;
-			float max1 = -Float.MAX_VALUE, max2 = -Float.MAX_VALUE;
+			float max1 = Float.MIN_VALUE, max2 = Float.MIN_VALUE;
 			
 			// Project verticies of both polygons onto the normal
-			for (Vector2f vec : pgon) {
+			for (Vector2f vec : pgon)
+			{
 				float proj = vec.x * nx + vec.y * ny;
 				min1 = Math.min(min1, proj);
 				max1 = Math.max(max1, proj);
 			}
-			for (Vector2f vec : other) {
+			for (Vector2f vec : other)
+			{
 				float proj = vec.x * nx + vec.y * ny;
 				min2 = Math.min(min2, proj);
 				max2 = Math.max(max2, proj);
