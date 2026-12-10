@@ -32,7 +32,7 @@ import graphics.gui.*;
 import static org.lwjgl.glfw.Callbacks.*;
 import static org.lwjgl.glfw.GLFW.*;
 
-import static org.lwjgl.opengl.GL30.*;
+import static org.lwjgl.opengl.GL40.*;
 
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
@@ -75,7 +75,7 @@ public class Render
 		{
 			glViewport(0, 0, width, height);
 			
-			projection = new Matrix4f().perspective((float) java.lang.Math.toRadians(45), (float) width / (float) height, 0.1f, 100.0f);
+			projection = new Matrix4f().perspective((float) java.lang.Math.toRadians(45), (float) width / (float) height, 0.1f, 1000.0f);
 			projection.get(projectionArray);
 			
 			glUseProgram(shader3D);

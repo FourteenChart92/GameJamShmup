@@ -67,7 +67,7 @@ public class Camera
 	public void addPitch(float delta)
 	{
 		pitch += delta;
-		pitch = Math.min(Math.max(-89.9f, pitch), 89.9f);
+		pitch = Math.min(Math.max(-90.0f, pitch), 90.0f);
 		
 		updateVectors();
 	}

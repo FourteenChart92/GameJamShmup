@@ -15,6 +15,8 @@ import graphics.gui.*;
 
 import java.lang.Math;
 
+import static org.lwjgl.opengl.GL40.*;
+
 public class Scene
 {
 	Map<String, Mesh> meshes;
@@ -49,11 +51,22 @@ public class Scene
 	
 	public void clearMeshes()
 	{
+		meshes.forEach((String t, Mesh u) ->
+		{
+			glDeleteVertexArrays(u.getVAO());
+			glDeleteBuffers(u.getVBO());
+		});
+		
 		meshes = new HashMap<String, Mesh>();
 	}
 	
 	public void clearTextures()
 	{
+		textures.forEach((String t, Integer u) ->
+		{
+			glDeleteTextures(u);
+		});
+		
 		textures = new HashMap<String, Integer>();
 	}
 	
@@ -107,8 +120,11 @@ public class Scene
 	public boolean removeMesh(String key)
 	{
 		if(meshes.containsKey(key))
-		{
-			meshes.remove(key);
+		{	
+			Mesh mesh = meshes.remove(key);
+			
+			glDeleteVertexArrays(mesh.getVAO());
+			glDeleteBuffers(mesh.getVBO());
 			
 			return true;
 		}
@@ -144,7 +160,9 @@ public class Scene
 	{
 		if(textures.containsKey(key))
 		{
-			textures.remove(key);
+			int texture = textures.remove(key);
+			
+			glDeleteTextures(texture);
 			
 			return true;
 		}

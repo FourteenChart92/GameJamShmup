@@ -3,6 +3,8 @@ package game;
 import java.util.Map;
 import java.util.HashMap;
 
+import org.joml.Vector3f;
+
 import graphics.*;
 import graphics.models.*;
 import graphics.lights.*;
@@ -15,29 +17,42 @@ import static game.Game.*;
 
 public abstract class Area
 {
-	Map<Float, Entity> entitiesToLoad;
+	public static final int MIN_RANK = 0;
+	public static final int MAX_RANK = -Short.MIN_VALUE * 2;
 	
-	EntityList ships;
-	EntityList projectiles;
-	EntityList playerProjectiles;
-	Player player;
-	float scroll;
-	float scrollSpeed;
-	int rank;
+	protected EntityList ships;
+	protected EntityList projectiles;
+	protected EntityList playerProjectiles;
+	protected Player player;
+	protected float scroll;
+	protected float scrollSpeed;
+	protected int rank;
+	protected Scene scene;
+	protected Decoder decoder;
+	protected Camera camera;
 	
 	public enum State
 	{
 		TWO,
-		THREE
+		THREE,
+		CUTSCENE
 	}
 	
-	State state;
+	protected State state;
 	
 	public Area(Player player, int numShips, int numProjectiles, int numPlayerProjectiles)
 	{
+		this.player = player;
 		ships = new EntityList(numShips);
 		projectiles = new EntityList(numProjectiles);
 		playerProjectiles = new EntityList(numPlayerProjectiles);
+		scroll = 0.0f;
+		scrollSpeed = 0.0f;
+		rank = MIN_RANK;
+		state = State.CUTSCENE;
+		scene = scene();
+		decoder = decoder();
+		camera = camera();
 	}
 	
 	public void update(double dt)
@@ -46,6 +61,7 @@ public abstract class Area
 		
 		updateLogic(dt);
 		updateCollision(dt);
+		updateCamera();
 	}
 	
 	public void updateCollision(double dt)
@@ -62,7 +78,7 @@ public abstract class Area
 			{
 				if(!p.indexFreed)
 				{
-					scene().removeModel(p.getModel());
+					scene.removeModel(p.getModel());
 					projectiles.addAvailableIndex(i);
 					p.indexFreed = true;
 				}
@@ -93,7 +109,7 @@ public abstract class Area
 				}
 			}
 			
-			if(p.pos.z < scroll - 25.0f)
+			if(p.pos.z < scroll - 20.0f)
 			{
 				p.stop();
 			}
@@ -136,7 +152,7 @@ public abstract class Area
 				}
 			}
 			
-			if(s.pos.z < scroll - 25.0f)
+			if(s.pos.z < scroll - 30.0f)
 			{
 				s.stop();
 			}
@@ -172,7 +188,7 @@ public abstract class Area
 				{
 					if(!s.indexFreed)
 					{
-						scene().removeModel(p.getModel());
+						scene.removeModel(p.getModel());
 						ships.addAvailableIndex(ii);
 						s.indexFreed = true;
 					}
@@ -222,14 +238,47 @@ public abstract class Area
 				}
 			}
 			
-			if(p.pos.z > scroll + 25.0f)
+			if(p.pos.z > scroll + 20.0f)
 			{
 				p.stop();
 			}
 		}
 	}
 	
+	/*
+		This method is subject to change depending on whether or not we want to move the screen to either side slightly to follow the player (in 2D specifically, 3D kinda has to follow)
+		
+		I think the camera should stay locked on the x axis because:
+			a) I'm lazy
+			b) Radiant Silvergun doesn't move the camera along the x axis
+			c) I want to have the Radiant Silvergun aspect ratio (for gameplay)
+			
+		but go ahead and change it if you want to
+	*/
+	
+	public void updateCamera()
+	{	
+		if(state == State.TWO)
+		{
+			camera.position.x = 0.0f;
+			camera.position.y = 50.0f;
+			camera.position.z = scroll;
+			if (camera.pitch != -90.0f) camera.setPitch(-90.0f);
+			if (camera.yaw != 90.0f) camera.setYaw(90.0f);
+		}
+		else if(state == State.THREE)
+		{
+			camera.position.x = player.pos.x / 2.0f;
+			camera.position.y = player.pos.y / 2.0f;
+			camera.position.z = player.pos.z - 20.0f;
+			if (camera.pitch != 0.0f) camera.setPitch(0.0f);
+			if (camera.yaw != 90.0f) camera.setYaw(90.0f);
+		}
+	}
+	
 	public abstract void updateScore(int deltaScore);
 	
 	public abstract void updateLogic(double dt);
+	
+	public abstract void processInput(int key);
 }

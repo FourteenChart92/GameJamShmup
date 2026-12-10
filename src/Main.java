@@ -35,13 +35,21 @@ import graphics.gui.*;
 
 import audio.AudioMedium;
 
+import game.*;
+import game.two.*;
+import game.three.*;
+
+import data.areas.TestArea;
+
 import static org.lwjgl.glfw.Callbacks.*;
 import static org.lwjgl.glfw.GLFW.*;
 
-import static org.lwjgl.opengl.GL30.*;
+import static org.lwjgl.opengl.GL40.*;
 
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+
+import static game.Game.*;
 
 public class Main
 {
@@ -54,31 +62,45 @@ public class Main
 	AudioMedium audio = new AudioMedium();
 	int snoopSound = audio.loadSound("im so mad.ogg");
 	
+	Area area;
+	
 	public void processInput(long window, float dt)
-	{
+	{	
 		if(glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
 		{
-			scene.camera.forward(4.0f * dt);
+			area.processInput(GLFW_KEY_W);
 		}
 		if(glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
 		{
-			scene.camera.forward(-4.0f * dt);
+			area.processInput(GLFW_KEY_S);
 		}
 		if(glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
 		{
-			scene.camera.strafe(-4.0f * dt);
+			area.processInput(GLFW_KEY_A);
 		}
 		if(glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
 		{
-			scene.camera.strafe(4.0f * dt);
+			area.processInput(GLFW_KEY_D);
 		}
-		if(glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS)
+		if(glfwGetKey(window, GLFW_KEY_1) == GLFW_PRESS)
 		{
-			scene.camera.up(-6.0f * dt);
+			area.processInput(GLFW_KEY_1);
 		}
-		if(glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS)
+		if(glfwGetKey(window, GLFW_KEY_2) == GLFW_PRESS)
 		{
-			scene.camera.up(6.0f * dt);
+			area.processInput(GLFW_KEY_2);
+		}
+		if(glfwGetKey(window, GLFW_KEY_3) == GLFW_PRESS)
+		{
+			area.processInput(GLFW_KEY_3);
+		}
+		if(glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
+		{
+			scene.camera.addYaw(-1.0f);
+		}
+		if(glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS)
+		{
+			scene.camera.addYaw(1.0f);
 		}
 	}
 	
@@ -152,15 +174,25 @@ public class Main
 		render.setScene(scene);
 		decoder = new Decoder(scene);
 		scene.setDecoder(decoder);
-		
-		Model3D chihiroModel = decoder.importModel("./data/models/chihirofujisaki/chihirofujisaki.rsr");
-		chihiroModel.getNode("body").setTransform(new Matrix4f().scale(0.025f, 0.025f, 0.025f));
-		scene.addModel(chihiroModel);
+		setScene(scene);
+		setAudio(audio);
+		area = new TestArea();
+		setArea(area);
 		
 		scene.setAmbientLight(new LightColor(0.5f, 0.5f, 0.5f));
 		scene.setDirLight(new DirLight(new Vector3f(0.0f, -1.0f, 0.0f), new LightColor(0.7f, 0.7f, 0.7f), new LightColor(0.25f, 0.25f, 0.25f)));
 		
+		/*
+		Model3D container = decoder.importModel("container/container.rsr");
+		container.getNode("container").setTransform(new Matrix4f().translate(0.0f, 1.0f, 0.0f).scale(100.0f, 1.0f, 100.0f));
+		scene.addModel(container);
+		
+		Model3D chihiroModel = decoder.importModel("chihirofujisaki/chihirofujisaki.rsr");
+		chihiroModel.getNode("body").setTransform(new Matrix4f().scale(0.025f, 0.025f, 0.025f));
+		scene.addModel(chihiroModel);
+		
 		audio.playSound(snoopSound);
+		*/
 		
 		long tt = (long) (1000000000.0 / FPS);
 		double dt = (double) tt / 1000000000.0;
@@ -186,13 +218,16 @@ public class Main
 	byte frameCount = 0;
 	
 	public void update(double dt)
-	{	
+	{
+		area.update(dt);
+		/*
 		frameCount++;
 	
 		if (frameCount == 120) {
 			frameCount = 0;
 			audio.playSound(snoopSound);
 		}
+		*/
 	}
 	
 	public void sleep(int ms)

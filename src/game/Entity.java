@@ -30,6 +30,9 @@ public abstract class Entity
 		
 		pos = new Vector3f(0.0f);
 		rot = new Vector3f(0.0f);
+		indexFreed = false;
+		dying = false;
+		timeLeft = 0.0;
 	}
 	
 	public void start() { isAlive = true; }

@@ -319,7 +319,7 @@ public class Decoder
 	{
 		if(directory.endsWith(".rsr"))
 		{
-			return decodeRsr(directory);
+			return decodeRsr("./data/models/" + directory);
 		}
 		
 		return null;
