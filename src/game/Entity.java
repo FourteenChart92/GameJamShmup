@@ -9,17 +9,17 @@ import game.three.*;
 
 public abstract class Entity
 {
-	boolean indexFreed;
-	boolean isAlive;
-	boolean dying;
-	double timeLeft;
-	Model3D model;
-	Vector3f pos;
-	Vector3f rot;
-	Path path;
+	protected boolean indexFreed;
+	protected boolean isAlive;
+	protected boolean dying;
+	protected double timeLeft;
+	protected Model3D model;
+	protected Vector3f pos;
+	protected Vector3f rot;
+	protected Path path;
 	
-	Entity2D entity2d;
-	Entity3D entity3d;
+	protected Entity2D entity2d;
+	protected Entity3D entity3d;
 	
 	public Entity(Entity2D entity2d, Entity3D entity3d, Model3D model, Path path)
 	{
@@ -59,7 +59,7 @@ public abstract class Entity
 		{
 			updateLogic(dt);
 			
-			path.getTime(pos, rot);
+			path.getTime(pos, rot, dt);
 			
 			entity2d.updatePos(pos, rot);
 			entity3d.updatePos(pos, rot);

@@ -54,6 +54,10 @@ public class TestArea extends Area
 		{
 			if (state != State.CUTSCENE) player.left();
 		}
+		if(key == GLFW_KEY_SPACE)
+		{
+			if (state != State.CUTSCENE) player.shoot();
+		}
 		if(key == GLFW_KEY_1)
 		{
 			state = State.CUTSCENE;

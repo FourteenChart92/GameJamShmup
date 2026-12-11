@@ -11,7 +11,7 @@ public abstract class Path
 		t = 0.0;
 	}
 	
-	public abstract void getTime(Vector3f pos, Vector3f rot);
+	public abstract void getTime(Vector3f pos, Vector3f rot, double dt);
 	
 	public void updateT(double dt)
 	{

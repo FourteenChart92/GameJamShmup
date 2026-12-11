@@ -9,14 +9,27 @@ import graphics.models.*;
 import game.two.*;
 import game.three.*;
 
+import data.entities.projectiles.*;
+
 import static game.Game.*;
 
 public class Player extends Ship
 {
 	public static final float SPEED = 30.0f; // m/s
 	public static final float HITBOX_WIDTH = 2.5f; // metres
-	public static final float HITBOX_HEIGHT = 2.5f;
+	public static final float HITBOX_HEIGHT = 1.5f;
 	public static final float HITBOX_DEPTH = 5.0f;
+	
+	int danger1;
+	int danger2;
+	int danger3;
+	int danger4;
+	int danger5;
+	int danger6;
+	int danger7;
+	int danger8;
+	int danger9;
+	int danger0;
 	
 	Vector3f velocity;
 	
@@ -26,6 +39,17 @@ public class Player extends Ship
 		
 		this.pos = pos;
 		model.setAnimation(new PlayerAnimation(this.pos, this.rot));
+		
+		danger1 = audio().loadSound("danger.ogg");
+		danger2 = audio().loadSound("danger.ogg");
+		danger3 = audio().loadSound("danger.ogg");
+		danger4 = audio().loadSound("danger.ogg");
+		danger5 = audio().loadSound("danger.ogg");
+		danger6 = audio().loadSound("danger.ogg");
+		danger7 = audio().loadSound("danger.ogg");
+		danger8 = audio().loadSound("danger.ogg");
+		danger9 = audio().loadSound("danger.ogg");
+		danger0 = audio().loadSound("danger.ogg");
 		
 		velocity = new Vector3f(0.0f);
 	}
@@ -60,9 +84,36 @@ public class Player extends Ship
 		velocity.z -= 1;
 	}
 	
+	double shotCooldown = 0.0;
+	byte currentDanger = 1;
+	
 	public void shoot()
 	{
+		if (shotCooldown > 0.0) return;
 		
+		TestProjectile p = new TestProjectile(new Vector3f(pos.x, pos.y, pos.z + 2.5f));
+		p.start();
+		
+		playerProjectiles().add(p);
+		scene().addModel(p.getModel());
+		
+		shotCooldown = 0.5;
+		
+		switch(currentDanger)
+		{
+			case 1: audio().playSound(danger1); break;
+			case 2: audio().playSound(danger2); break;
+			case 3: audio().playSound(danger3); break;
+			case 4: audio().playSound(danger4); break;
+			case 5: audio().playSound(danger5); break;
+			case 6: audio().playSound(danger6); break;
+			case 7: audio().playSound(danger7); break;
+			case 8: audio().playSound(danger8); break;
+			case 9: audio().playSound(danger9); break;
+			case 10: audio().playSound(danger0); currentDanger = 0; break;
+		}
+		
+		currentDanger += 1;
 	}
 	
 	@Override
@@ -90,7 +141,7 @@ public class Player extends Ship
 	@Override
 	public void updateLogic(double dt)
 	{
-		// not sure what to put here yet
+		if (shotCooldown > 0.0) shotCooldown -= dt;
 	}
 	
 	private class PlayerAnimation extends Animation

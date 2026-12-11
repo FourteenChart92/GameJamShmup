@@ -32,6 +32,21 @@ public class Game
 		return area;
 	}
 	
+	public static EntityList ships()
+	{
+		return area.ships;
+	}
+	
+	public static EntityList projectiles()
+	{
+		return area.projectiles;
+	}
+	
+	public static EntityList playerProjectiles()
+	{
+		return area.playerProjectiles;
+	}
+	
 	public static State state()
 	{
 		return area.state;
@@ -75,6 +90,6 @@ public class Game
 	
 	public static void setAudio(AudioMedium aaudio)
 	{
-		audio = audio;
+		audio = aaudio;
 	}
 }

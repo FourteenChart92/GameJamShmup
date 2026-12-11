@@ -82,6 +82,10 @@ public class Main
 		{
 			area.processInput(GLFW_KEY_D);
 		}
+		if(glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS)
+		{
+			area.processInput(GLFW_KEY_SPACE);
+		}
 		if(glfwGetKey(window, GLFW_KEY_1) == GLFW_PRESS)
 		{
 			area.processInput(GLFW_KEY_1);
@@ -93,14 +97,6 @@ public class Main
 		if(glfwGetKey(window, GLFW_KEY_3) == GLFW_PRESS)
 		{
 			area.processInput(GLFW_KEY_3);
-		}
-		if(glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
-		{
-			scene.camera.addYaw(-1.0f);
-		}
-		if(glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS)
-		{
-			scene.camera.addYaw(1.0f);
 		}
 	}
 	
@@ -182,11 +178,16 @@ public class Main
 		scene.setAmbientLight(new LightColor(0.5f, 0.5f, 0.5f));
 		scene.setDirLight(new DirLight(new Vector3f(0.0f, -1.0f, 0.0f), new LightColor(0.7f, 0.7f, 0.7f), new LightColor(0.25f, 0.25f, 0.25f)));
 		
-		/*
+		
 		Model3D container = decoder.importModel("container/container.rsr");
-		container.getNode("container").setTransform(new Matrix4f().translate(0.0f, 1.0f, 0.0f).scale(100.0f, 1.0f, 100.0f));
+		container.getNode("container").setTransform(new Matrix4f().translate(-26.5f, 0.0f, 0.0f).scale(1.0f, 100.0f, 100.0f));
 		scene.addModel(container);
 		
+		Model3D container2 = decoder.importModel("container/container.rsr");
+		container2.getNode("container").setTransform(new Matrix4f().translate(26.5f, 0.0f, 0.0f).scale(1.0f, 100.0f, 100.0f));
+		scene.addModel(container2);
+		
+		/*
 		Model3D chihiroModel = decoder.importModel("chihirofujisaki/chihirofujisaki.rsr");
 		chihiroModel.getNode("body").setTransform(new Matrix4f().scale(0.025f, 0.025f, 0.025f));
 		scene.addModel(chihiroModel);
@@ -220,6 +221,7 @@ public class Main
 	public void update(double dt)
 	{
 		area.update(dt);
+		
 		/*
 		frameCount++;
 	

@@ -133,6 +133,8 @@ public abstract class Area
 				continue;
 			}
 			
+			s.update(dt);
+			
 			if(state == State.TWO)
 			{
 				Entity2D s2d = s.get2D();
@@ -238,7 +240,11 @@ public abstract class Area
 				}
 			}
 			
-			if(p.pos.z > scroll + 20.0f)
+			if(state == State.TWO && p.pos.z > scroll + 20.0f)
+			{
+				p.stop();
+			}
+			else if(state == State.THREE && p.pos.z > scroll + 50.0f)
 			{
 				p.stop();
 			}
