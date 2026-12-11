@@ -11,6 +11,8 @@ import game.*;
 import game.two.*;
 import game.three.*;
 
+import data.entities.ships.TestEnemy;
+
 import static org.lwjgl.glfw.GLFW.*;
 
 import static game.Game.*;
@@ -22,6 +24,11 @@ public class TestArea extends Area
 		super(new Player(new Vector3f(0.0f, 0.0f, -15.0f)), 50, 50, 50);
 		
 		scene.addModel(player.getModel());
+		
+		TestEnemy te = new TestEnemy(new Vector3f(0.0f, 0.0f, 10.0f));
+		te.start();
+		ships.add(te);
+		scene.addModel(te.getModel());
 	}
 	
 	@Override

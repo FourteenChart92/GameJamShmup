@@ -260,6 +260,10 @@ public abstract class Area
 			c) I want to have the Radiant Silvergun aspect ratio (for gameplay)
 			
 		but go ahead and change it if you want to
+		
+		-
+		
+		This is completely reasonable, we have quite a bit of horizontal screen space already
 	*/
 	
 	public void updateCamera()

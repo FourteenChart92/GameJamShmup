@@ -12,8 +12,8 @@ import game.two.*;
 import game.three.*;
 
 /*
-This class exists to store important objects to be referenced by any other objects (but it's incomplete (obviously))
-Ex: the current Scene, the current Area, the Player(s), the Audio (does not yet exist)
+	This class exists to store important objects to be referenced by any other objects (but it's incomplete (obviously))
+	Ex: the current Scene, the current Area, the Player(s), the Audio (does not yet exist)
 */
 
 public class Game

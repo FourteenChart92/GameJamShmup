@@ -39,7 +39,6 @@ import game.*;
 import game.two.*;
 import game.three.*;
 
-import data.areas.TestArea;
 
 import static org.lwjgl.glfw.Callbacks.*;
 import static org.lwjgl.glfw.GLFW.*;
@@ -59,13 +58,12 @@ public class Main
 	Scene scene;
 	Decoder decoder;
 	
-	AudioMedium audio = new AudioMedium();
-	int snoopSound = audio.loadSound("im so mad.ogg");
-	
 	Area area;
 	
+	AudioMedium audio = new AudioMedium();
+	
 	public void processInput(long window, float dt)
-	{	
+	{
 		if(glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
 		{
 			area.processInput(GLFW_KEY_W);
@@ -178,7 +176,6 @@ public class Main
 		scene.setAmbientLight(new LightColor(0.5f, 0.5f, 0.5f));
 		scene.setDirLight(new DirLight(new Vector3f(0.0f, -1.0f, 0.0f), new LightColor(0.7f, 0.7f, 0.7f), new LightColor(0.25f, 0.25f, 0.25f)));
 		
-		
 		Model3D container = decoder.importModel("container/container.rsr");
 		container.getNode("container").setTransform(new Matrix4f().translate(-26.5f, 0.0f, 0.0f).scale(1.0f, 100.0f, 100.0f));
 		scene.addModel(container);
@@ -188,11 +185,15 @@ public class Main
 		scene.addModel(container2);
 		
 		/*
-		Model3D chihiroModel = decoder.importModel("chihirofujisaki/chihirofujisaki.rsr");
-		chihiroModel.getNode("body").setTransform(new Matrix4f().scale(0.025f, 0.025f, 0.025f));
-		scene.addModel(chihiroModel);
-		
-		audio.playSound(snoopSound);
+			Model3D container = decoder.importModel("container/container.rsr");
+			container.getNode("container").setTransform(new Matrix4f().translate(0.0f, 1.0f, 0.0f).scale(100.0f, 1.0f, 100.0f));
+			scene.addModel(container);
+			
+			Model3D chihiroModel = decoder.importModel("chihirofujisaki/chihirofujisaki.rsr");
+			chihiroModel.getNode("body").setTransform(new Matrix4f().scale(0.025f, 0.025f, 0.025f));
+			scene.addModel(chihiroModel);
+			
+			audio.playSound(snoopSound);
 		*/
 		
 		long tt = (long) (1000000000.0 / FPS);
@@ -223,12 +224,12 @@ public class Main
 		area.update(dt);
 		
 		/*
-		frameCount++;
-	
-		if (frameCount == 120) {
-			frameCount = 0;
-			audio.playSound(snoopSound);
-		}
+			frameCount++;
+		
+			if (frameCount == 120) {
+				frameCount = 0;
+				audio.playSound(snoopSound);
+			}
 		*/
 	}
 	
@@ -262,3 +263,9 @@ public class Main
 		}
 	}
 }
+
+/*
+	Gordon Freeman was here
+	
+	- Goku
+*/

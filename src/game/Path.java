@@ -17,4 +17,6 @@ public abstract class Path
 	{
 		t += dt;
 	}
+	
+	public double getT() { return t; }
 }
