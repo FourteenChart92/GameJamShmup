@@ -16,15 +16,15 @@ public class TestEnemy extends Ship {
 		
 		super(null, null, null, null, 100);
 		
+		this.pos = initPos;
+		
 		Vector2f pos2d = new Vector2f(pos.x, pos.z);
-		entity2d = new Entity2D(pos2d, new Hitbox2D(pos2d, 0.0f, 10.0f, 10.0f));
-		entity3d = new Entity3D(pos, new Hitbox3D(pos, rot, 10.0f, 10.0f, 10.0f));
+		entity2d = new Entity2D(pos2d, new Hitbox2D(pos2d, 0.0f, 1.0f, 1.0f));
+		entity3d = new Entity3D(pos, new Hitbox3D(pos, rot, 1.0f, 1.0f, 1.0f));
 		
 		model = decoder().importModel("chihirofujisaki/chihirofujisaki.rsr");
 		
 		path = new EnemyPath();
-		
-		this.pos = initPos;
 		
 		model.setAnimation(new EnemyAnimation(this.pos));
 		

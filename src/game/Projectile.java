@@ -24,6 +24,8 @@ public abstract class Projectile extends Entity
 		{
 			dying = true;
 			timeLeft = 0.5;
+			
+			stop();
 		}
 	}
 }

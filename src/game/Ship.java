@@ -24,6 +24,8 @@ public abstract class Ship extends Entity
 		{
 			dying = true;
 			timeLeft = 1.0;
+			
+			stop();
 		}
 	}
 	

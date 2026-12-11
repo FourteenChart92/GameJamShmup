@@ -60,6 +60,7 @@ public abstract class Entity
 			updateLogic(dt);
 			
 			path.getTime(pos, rot, dt);
+			path.updateT(dt);
 			
 			entity2d.updatePos(pos, rot);
 			entity3d.updatePos(pos, rot);

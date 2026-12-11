@@ -4,7 +4,7 @@ import org.joml.*;
 
 public abstract class Path
 {
-	double t;
+	protected double t;
 	
 	public Path()
 	{

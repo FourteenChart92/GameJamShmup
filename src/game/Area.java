@@ -190,7 +190,7 @@ public abstract class Area
 				{
 					if(!s.indexFreed)
 					{
-						scene.removeModel(p.getModel());
+						scene.removeModel(s.getModel());
 						ships.addAvailableIndex(ii);
 						s.indexFreed = true;
 					}
@@ -203,8 +203,8 @@ public abstract class Area
 					Entity2D p2d = p.get2D();
 					Entity2D s2d = s.get2D();
 					
-					if(s2d.onLevel && p2d.colliding(s2d))
-					{
+					if(s2d.onLevel && p2d.getHitbox().colliding(s2d.getHitbox()))
+					{	
 						p.collidedShip();
 						s.takeDamage(p.damage);
 						

@@ -91,7 +91,7 @@ public class Player extends Ship
 	{
 		if (shotCooldown > 0.0) return;
 		
-		TestProjectile p = new TestProjectile(new Vector3f(pos.x, pos.y, pos.z + 2.5f));
+		TestProjectile p = new TestProjectile(new Vector3f(pos.x, pos.y, pos.z + 5f));
 		p.start();
 		
 		playerProjectiles().add(p);
@@ -161,8 +161,10 @@ public class Player extends Ship
 		{
 			if(name.equals("player"))
 			{
-				if (state() != Area.State.TWO) return new Matrix4f().translate(pos).rotate(rot.x, 1.0f, 0.0f, 0.0f).rotate(rot.y, 0.0f, 1.0f, 0.0f).rotate(rot.z, 0.0f, 0.0f, 1.0f);
-				else return new Matrix4f().translate(pos.x, 0.0f, pos.z).rotate(rot.x, 1.0f, 0.0f, 0.0f).rotate(rot.y, 0.0f, 1.0f, 0.0f).rotate(rot.z, 0.0f, 0.0f, 1.0f);
+				return new Matrix4f().translate(pos).rotate(rot.x, 1.0f, 0.0f, 0.0f).rotate(rot.y, 0.0f, 1.0f, 0.0f).rotate(rot.z, 0.0f, 0.0f, 1.0f);
+				
+				// if (state() != Area.State.TWO) return new Matrix4f().translate(pos).rotate(rot.x, 1.0f, 0.0f, 0.0f).rotate(rot.y, 0.0f, 1.0f, 0.0f).rotate(rot.z, 0.0f, 0.0f, 1.0f);
+				// else return new Matrix4f().translate(pos.x, 0.0f, pos.z).rotate(rot.x, 1.0f, 0.0f, 0.0f).rotate(rot.y, 0.0f, 1.0f, 0.0f).rotate(rot.z, 0.0f, 0.0f, 1.0f);
 			}
 			
 			return new Matrix4f();

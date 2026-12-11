@@ -20,9 +20,7 @@ public class Entity3D
 	
 	public void updatePos(Vector3f pos, Vector3f rot)
 	{
-		this.pos.x = pos.x;
-		this.pos.y = pos.y;
-		this.pos.z = pos.z;
+		this.pos = pos;
 		
 		hitbox.pos = this.pos;
 		hitbox.rot = rot;
