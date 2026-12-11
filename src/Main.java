@@ -39,6 +39,12 @@ import game.*;
 import game.two.*;
 import game.three.*;
 
+import data.areas.*;
+
+import data.entities.*;
+import data.entities.projectiles.*;
+import data.entities.ships.*;
+
 
 import static org.lwjgl.glfw.Callbacks.*;
 import static org.lwjgl.glfw.GLFW.*;
