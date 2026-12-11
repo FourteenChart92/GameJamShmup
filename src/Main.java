@@ -41,7 +41,6 @@ import game.three.*;
 
 import data.areas.*;
 
-import data.entities.*;
 import data.entities.projectiles.*;
 import data.entities.ships.*;
 
