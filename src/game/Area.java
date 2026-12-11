@@ -36,7 +36,7 @@ public abstract class Area
 		TWO,
 		THREE,
 		CUTSCENE
-	}
+	} // dfajfdlkjsa98efhahfpahfdsauhoifdsauphoifdsauphoiphoi
 	
 	protected State state;
 	
