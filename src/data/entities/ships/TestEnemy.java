@@ -8,9 +8,16 @@ import game.*;
 import game.two.*;
 import game.three.*;
 
+import data.entities.projectiles.*;
+
+import java.lang.Math;
+
 import static game.Game.*;
+import static game.BulletTools.*;
 
 public class TestEnemy extends Ship {
+	
+	float lifeTime;
 	
 	public TestEnemy(Vector3f initPos) {
 		
@@ -23,24 +30,32 @@ public class TestEnemy extends Ship {
 		entity3d = new Entity3D(pos, new Hitbox3D(pos, rot, 1.0f, 1.0f, 1.0f));
 		
 		model = decoder().importModel("chihirofujisaki/chihirofujisaki.rsr");
+		model.setAnimation(new EnemyAnimation(this.pos));
 		
 		path = new EnemyPath();
-		
-		model.setAnimation(new EnemyAnimation(this.pos));
 		
 	}
 	
 	@Override
-	public void updateLogic(double dt) {}
-	
-	private class EnemyPath extends Path {
+	public void updateLogic(double dt) {
 		
-		@Override
-		public void getTime(Vector3f pos, Vector3f rot, double dt) {
-			float yPos = (float) (100 / (getT() * 16));
-			pos.set((float) getT(), yPos, yPos);
+		lifeTime += (float) dt;
+		
+		if (lifeTime > 1.0f) {
+			lifeTime = 0.0f;
+			
+			bullet(new Vector3f(pos), new Vector3f(0.0f, (float) Math.toRadians(180), 0.0f), 1.0f, BulletType.TEST_BULLET);
 		}
 		
+	}
+	
+}
+
+class EnemyPath extends Path {
+	
+	@Override
+	public void getTime(Vector3f pos, Vector3f rot, double dt) {
+		pos.set((float) Math.sin(getT()) * 10.0f, (float) Math.cos(getT()) * 10.0f, (float) Math.sin(getT() / 5) * 10.0f);
 	}
 	
 }

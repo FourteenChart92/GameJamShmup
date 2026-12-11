@@ -36,7 +36,7 @@ public abstract class Area
 		TWO,
 		THREE,
 		CUTSCENE
-	} // dfajfdlkjsa98efhahfpahfdsauhoifdsauphoifdsauphoiphoi
+	}
 	
 	protected State state;
 	
@@ -92,7 +92,7 @@ public abstract class Area
 			{
 				Entity2D p2d = p.get2D();
 				
-				if(p2d.onLevel && p2d.colliding(player.get2D()))
+				if(p2d.onLevel && /* p.pos.y < player.HITBOX_HEIGHT && p.pos.y > -player.HITBOX_HEIGHT && */ p2d.colliding(player.get2D()))
 				{
 					p.collidedShip();
 					player.takeDamage(p.damage);
