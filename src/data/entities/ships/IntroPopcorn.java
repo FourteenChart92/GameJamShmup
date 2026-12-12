@@ -13,7 +13,7 @@ import data.entities.projectiles.*;
 import java.lang.Math;
 
 import static game.Game.*;
-import static game.BulletTools.*;
+import static game.STGTools.*;
 
 public class IntroPopcorn extends Ship {
 	
@@ -22,19 +22,20 @@ public class IntroPopcorn extends Ship {
 	
 	public IntroPopcorn(Vector3f pos, boolean leftSide) {
 		
-		super(null, null, null, null, 1);
+		super(
+			new Entity2D(
+				new Vector2f(pos.x, pos.z),
+				new Hitbox2D(new Vector2f(pos.x, pos.z), 0.0f, 5.0f, 5.0f)
+			),
+			new Entity3D(pos, new Hitbox3D(pos, new Vector3f(0.0f), 5.0f, 5.0f, 1.5f)),
+			decoder().importModel("popcorn/popcorn.rsr"),
+			new IntroPopcornPath(leftSide), 1
+		);
 		
 		this.pos = pos;
 		this.leftSide = leftSide;
 		
-		Vector2f pos2d = new Vector2f(pos.x, pos.z);
-		entity2d = new Entity2D(pos2d, new Hitbox2D(pos2d, 0.0f, 5.0f, 5.0f));
-		entity3d = new Entity3D(pos, new Hitbox3D(pos, rot, 5.0f, 5.0f, 1.5f));
-		
-		model = decoder().importModel("popcorn/popcorn.rsr");
 		model.setAnimation(new IntroPopcornAnimation(this.pos, this.rot));
-		
-		path = new IntroPopcornPath(leftSide);
 		
 	}
 	
@@ -46,7 +47,7 @@ public class IntroPopcorn extends Ship {
 			lifeTime += dt;
 			
 			if (lifeTime >= 1.0f)
-				bullet(new Vector3f(pos.x, pos.y, pos.z), pointTo(pos, player().getPos()), 10.0f, BulletType.TEST_BULLET);
+				bullet(new Vector3f(pos.x, pos.y, pos.z), pointTo(pos, player().getPos()), 20.0f, BulletType.TEST_BULLET);
 			
 		}
 		

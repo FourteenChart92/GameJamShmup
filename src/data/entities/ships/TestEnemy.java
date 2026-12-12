@@ -13,7 +13,7 @@ import data.entities.projectiles.*;
 import java.lang.Math;
 
 import static game.Game.*;
-import static game.BulletTools.*;
+import static game.STGTools.*;
 
 public class TestEnemy extends Ship {
 	

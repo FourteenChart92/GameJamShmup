@@ -16,6 +16,7 @@ import data.entities.ships.*;
 import static org.lwjgl.glfw.GLFW.*;
 
 import static game.Game.*;
+import static game.STGTools.*;
 
 public class TestArea extends Area
 {
@@ -38,60 +39,42 @@ public class TestArea extends Area
 			
 			case 0:
 				if (scroll >= 2.0f) {
-					IntroPopcorn ip = new IntroPopcorn(new Vector3f(15.0f, 15.0f, 15.0f), true);
-					ip.start();
-					ships.add(ip);
-					scene.addModel(ip.getModel());
+					ship(new IntroPopcorn(new Vector3f(15.0f, 15.0f, 15.0f), true));
 					spawnIndex++;
 				}
 				break;
 			
 			case 1:
 				if (scroll >= 2.5f) {
-					IntroPopcorn ip = new IntroPopcorn(new Vector3f(15.0f, 15.0f, 15.0f), true);
-					ip.start();
-					ships.add(ip);
-					scene.addModel(ip.getModel());
+					ship(new IntroPopcorn(new Vector3f(15.0f, 15.0f, 15.0f), true));
 					spawnIndex++;
 				}
 				break;
 			
 			case 2:
 				if (scroll >= 3.0f) {
-					IntroPopcorn ip = new IntroPopcorn(new Vector3f(15.0f, 15.0f, 15.0f), true);
-					ip.start();
-					ships.add(ip);
-					scene.addModel(ip.getModel());
+					ship(new IntroPopcorn(new Vector3f(15.0f, 15.0f, 15.0f), true));
 					spawnIndex++;
 				}
 				break;
 			
 			case 3:
 				if (scroll >= 4.0f) {
-					IntroPopcorn ip = new IntroPopcorn(new Vector3f(-15.0f, 15.0f, 15.0f), false);
-					ip.start();
-					ships.add(ip);
-					scene.addModel(ip.getModel());
+					ship(new IntroPopcorn(new Vector3f(-15.0f, 15.0f, 15.0f), false));
 					spawnIndex++;
 				}
 				break;
 			
 			case 4:
 				if (scroll >= 4.5f) {
-					IntroPopcorn ip = new IntroPopcorn(new Vector3f(-15.0f, 15.0f, 15.0f), false);
-					ip.start();
-					ships.add(ip);
-					scene.addModel(ip.getModel());
+					ship(new IntroPopcorn(new Vector3f(-15.0f, 15.0f, 15.0f), false));
 					spawnIndex++;
 				}
 				break;
 			
 			case 5:
 				if (scroll >= 5.0f) {
-					IntroPopcorn ip = new IntroPopcorn(new Vector3f(-15.0f, 15.0f, 15.0f), false);
-					ip.start();
-					ships.add(ip);
-					scene.addModel(ip.getModel());
+					ship(new IntroPopcorn(new Vector3f(-15.0f, 15.0f, 15.0f), false));
 					spawnIndex++;
 				}
 				break;
