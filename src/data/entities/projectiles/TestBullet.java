@@ -32,11 +32,10 @@ public class TestBullet extends Projectile {
 		this.rot = rot;
 		this.speed = speed;
 		
-		System.out.println(pos.x);
-		
 		this.path = new TestBulletPath(speed);
 		
 		model.setAnimation(new TestBulletAnimation(pos, rot));
+		model.update(0.0);
 		
 	}
 	
