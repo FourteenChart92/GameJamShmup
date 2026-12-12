@@ -16,9 +16,9 @@ import static game.Game.*;
 public class Player extends Ship
 {
 	public static final float SPEED = 30.0f; // m/s
-	public static final float HITBOX_WIDTH = 2.5f; // metres
-	public static final float HITBOX_HEIGHT = 1.5f;
-	public static final float HITBOX_DEPTH = 5.0f;
+	public static final float HITBOX_WIDTH = 1.25f; // metres
+	public static final float HITBOX_HEIGHT = 0.75f;
+	public static final float HITBOX_DEPTH = 2.5f;
 	
 	int danger1;
 	int danger2;
@@ -161,10 +161,8 @@ public class Player extends Ship
 		{
 			if(name.equals("player"))
 			{
-				return new Matrix4f().translate(pos).rotate(rot.x, 1.0f, 0.0f, 0.0f).rotate(rot.y, 0.0f, 1.0f, 0.0f).rotate(rot.z, 0.0f, 0.0f, 1.0f).scale(0.5f);
-				
-				// if (state() != Area.State.TWO) return new Matrix4f().translate(pos).rotate(rot.x, 1.0f, 0.0f, 0.0f).rotate(rot.y, 0.0f, 1.0f, 0.0f).rotate(rot.z, 0.0f, 0.0f, 1.0f);
-				// else return new Matrix4f().translate(pos.x, 0.0f, pos.z).rotate(rot.x, 1.0f, 0.0f, 0.0f).rotate(rot.y, 0.0f, 1.0f, 0.0f).rotate(rot.z, 0.0f, 0.0f, 1.0f);
+				if (state() != Area.State.TWO) return new Matrix4f().translate(pos).rotate(rot.x, 1.0f, 0.0f, 0.0f).rotate(rot.y, 0.0f, 1.0f, 0.0f).rotate(rot.z, 0.0f, 0.0f, 1.0f).scale(0.25f);
+				else return new Matrix4f().translate(pos.x, 0.0f, pos.z).rotate(rot.x, 1.0f, 0.0f, 0.0f).rotate(rot.y, 0.0f, 1.0f, 0.0f).rotate(rot.z, 0.0f, 0.0f, 1.0f).scale(0.25f);
 			}
 			
 			return new Matrix4f();
