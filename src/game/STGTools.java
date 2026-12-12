@@ -10,7 +10,7 @@ import java.lang.Math;
 
 import static game.Game.*;
 
-public class BulletTools {
+public class STGTools {
 	
 	public enum BulletType {
 		
@@ -38,6 +38,12 @@ public class BulletTools {
 		projectiles().add(bullet);
 		scene().addModel(bullet.getModel());
 		
+	}
+	
+	public static void ship(Ship ship) {
+		ship.start();
+		ships().add(ship);
+		scene().addModel(ship.getModel());
 	}
 	
 	public static Vector3f pointTo(Vector3f a, Vector3f b) {
