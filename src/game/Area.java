@@ -90,6 +90,13 @@ public abstract class Area
 			
 			if(state == State.TWO)
 			{
+				if(p.get2D().onLevel)
+				{
+					Node node = p.getModel().getNode(p.getModel().getParentNode());
+					
+					node.getLocalTransform().translate(0.0f, -p.pos.y, 0.0f);
+				}
+				
 				Entity2D p2d = p.get2D();
 				
 				if(p2d.onLevel && /* p.pos.y < player.HITBOX_HEIGHT && p.pos.y > -player.HITBOX_HEIGHT && */ p2d.colliding(player.get2D()))
@@ -137,6 +144,13 @@ public abstract class Area
 			
 			if(state == State.TWO)
 			{
+				if(s.get2D().onLevel)
+				{
+					Node node = s.getModel().getNode(s.getModel().getParentNode());
+					
+					node.getLocalTransform().translate(0.0f, -s.pos.y, 0.0f);
+				}
+					
 				Entity2D s2d = s.get2D();
 				
 				if(s2d.onLevel && s2d.colliding(player.get2D()))
@@ -180,6 +194,16 @@ public abstract class Area
 			
 			p.update(dt);
 			
+			if(state == State.TWO)
+			{
+				if(p.get2D().onLevel)
+				{
+					Node node = p.getModel().getNode(p.getModel().getParentNode());
+					
+					node.getLocalTransform().translate(0.0f, -p.pos.y, 0.0f);
+				}
+			}
+			
 			for(int ii = 0; ii < ships.size(); ii += 1)
 			{
 				Ship s = (Ship) ships.get(ii);
@@ -199,7 +223,7 @@ public abstract class Area
 				}
 				
 				if(state == State.TWO)
-				{
+				{	
 					Entity2D p2d = p.get2D();
 					Entity2D s2d = s.get2D();
 					
