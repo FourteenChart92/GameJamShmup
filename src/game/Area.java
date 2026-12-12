@@ -10,6 +10,8 @@ import graphics.models.*;
 import graphics.lights.*;
 import graphics.gui.*;
 
+import audio.*;
+
 import game.two.*;
 import game.three.*;
 
@@ -272,6 +274,11 @@ public abstract class Area
 			{
 				p.stop();
 			}
+		}
+		
+		if(!player.isAlive())
+		{
+			audio.playSound(audio.loadSound("1540253747748413490.ogg"));
 		}
 	}
 	
