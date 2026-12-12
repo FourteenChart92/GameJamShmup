@@ -278,7 +278,8 @@ public abstract class Area
 		
 		if(!player.isAlive())
 		{
-			audio.playSound(audio.loadSound("1540253747748413490.ogg"));
+			int sound = audio.loadSound("deathsound.ogg");
+			audio.playSound(sound);
 		}
 	}
 	

@@ -23,6 +23,8 @@ public class TestArea extends Area
 	{
 		super(new Player(new Vector3f(0.0f, 0.0f, -15.0f)), 50, 50, 50);
 		
+		player.start();
+		
 		scene.addModel(player.getModel());
 		
 		TestEnemy te = new TestEnemy(new Vector3f(0.0f, 0.0f, 10.0f));
