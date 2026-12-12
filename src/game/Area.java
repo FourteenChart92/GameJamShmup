@@ -82,7 +82,6 @@ public abstract class Area
 			{
 				if(!p.indexFreed)
 				{
-					scene.removeModel(p.getModel());
 					projectiles.addAvailableIndex(i);
 					p.indexFreed = true;
 				}
@@ -142,9 +141,8 @@ public abstract class Area
 			{
 				if(!s.indexFreed)
 				{
-					scene.removeModel(s.getModel());
 					ships.addAvailableIndex(i);
-					s.indexFreed = false;
+					s.indexFreed = true;
 				}
 				
 				continue;
@@ -200,7 +198,6 @@ public abstract class Area
 			{
 				if(!p.indexFreed)
 				{
-					scene().removeModel(p.getModel());
 					playerProjectiles.addAvailableIndex(i);
 					p.indexFreed = true;
 				}
@@ -230,7 +227,6 @@ public abstract class Area
 				{
 					if(!s.indexFreed)
 					{
-						scene.removeModel(s.getModel());
 						ships.addAvailableIndex(ii);
 						s.indexFreed = true;
 					}
@@ -256,6 +252,8 @@ public abstract class Area
 						{
 							updateScore(10);
 						}
+						
+						break;
 					}
 				}
 				else if(state == State.THREE)
@@ -276,6 +274,8 @@ public abstract class Area
 						{
 							updateScore(10);
 						}
+						
+						break;
 					}
 				}
 			}

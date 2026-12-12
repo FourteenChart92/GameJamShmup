@@ -7,6 +7,8 @@ import graphics.models.*;
 import game.two.*;
 import game.three.*;
 
+import static game.Game.*;
+
 public abstract class Entity
 {
 	protected boolean indexFreed;
@@ -37,7 +39,11 @@ public abstract class Entity
 	
 	public void start() { isAlive = true; }
 	
-	public void stop() { isAlive = false; }
+	public void stop()
+	{
+		isAlive = false;
+		scene().removeModel(model);
+	}
 	
 	public boolean isAlive() { return isAlive; }
 	

@@ -25,6 +25,7 @@ public class EntityList
 		{
 			entities[highestIndex] = e;
 			highestIndex += 1;
+			
 			return highestIndex - 1;
 		}
 		else
@@ -53,7 +54,6 @@ public class EntityList
 			if(e != entities[i])
 				continue;
 			
-			entities[i] = null;
 			addAvailableIndex(i);
 			
 			return true;

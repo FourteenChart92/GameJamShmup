@@ -22,7 +22,7 @@ public abstract class Ship extends Entity
 		
 		if(health <= 0)
 		{
-			dying = true;
+			//dying = true;
 			timeLeft = 1.0;
 			
 			stop();
