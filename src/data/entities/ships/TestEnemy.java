@@ -26,10 +26,10 @@ public class TestEnemy extends Ship {
 		this.pos = initPos;
 		
 		Vector2f pos2d = new Vector2f(pos.x, pos.z);
-		entity2d = new Entity2D(pos2d, new Hitbox2D(pos2d, 0.0f, 1.0f, 1.0f));
-		entity3d = new Entity3D(pos, new Hitbox3D(pos, rot, 1.0f, 1.0f, 1.0f));
+		entity2d = new Entity2D(pos2d, new Hitbox2D(pos2d, 0.0f, 2.0f, 3.0f));
+		entity3d = new Entity3D(pos, new Hitbox3D(pos, rot, 2.0f, 2.0f, 3.0f));
 		
-		model = decoder().importModel("chihirofujisaki/chihirofujisaki.rsr");
+		model = decoder().importModel("popcorn/popcorn.rsr");
 		model.setAnimation(new EnemyAnimation(this.pos));
 		
 		path = new EnemyPath();
@@ -72,8 +72,8 @@ class EnemyAnimation extends Animation {
 	@Override
 	public Matrix4f getTransform(String name) {
 		
-		if (name.equals("body"))
-			return new Matrix4f().translate(pos).scale(0.025f, 0.025f, 0.025f);
+		if (name.equals("popcorn"))
+			return new Matrix4f().translate(pos).rotate((float) Math.PI, 0.0f, 1.0f, 0.0f);
 		
 		return new Matrix4f();
 		
