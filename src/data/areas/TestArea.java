@@ -11,7 +11,7 @@ import game.*;
 import game.two.*;
 import game.three.*;
 
-import data.entities.ships.TestEnemy;
+import data.entities.ships.*;
 
 import static org.lwjgl.glfw.GLFW.*;
 
@@ -22,15 +22,10 @@ public class TestArea extends Area
 	public TestArea()
 	{
 		super(new Player(new Vector3f(0.0f, 0.0f, -15.0f)), 50, 50, 50);
-		
 		player.start();
-		
 		scene.addModel(player.getModel());
 		
-		TestEnemy te = new TestEnemy(new Vector3f(0.0f, 0.0f, 17.5f + scroll));
-		te.start();
-		ships.add(te);
-		scene.addModel(te.getModel());
+		scrollSpeed = 1.0f;
 	}
 	
 	@Override
@@ -39,7 +34,75 @@ public class TestArea extends Area
 	@Override
 	public void updateLogic(double dt)
 	{
-		
+		switch (spawnIndex) {
+			
+			case 0:
+				if (scroll >= 2.0f) {
+					IntroPopcorn ip = new IntroPopcorn(new Vector3f(15.0f, 15.0f, 15.0f), true);
+					ip.start();
+					ships.add(ip);
+					scene.addModel(ip.getModel());
+					spawnIndex++;
+				}
+				break;
+			
+			case 1:
+				if (scroll >= 2.5f) {
+					IntroPopcorn ip = new IntroPopcorn(new Vector3f(15.0f, 15.0f, 15.0f), true);
+					ip.start();
+					ships.add(ip);
+					scene.addModel(ip.getModel());
+					spawnIndex++;
+				}
+				break;
+			
+			case 2:
+				if (scroll >= 3.0f) {
+					IntroPopcorn ip = new IntroPopcorn(new Vector3f(15.0f, 15.0f, 15.0f), true);
+					ip.start();
+					ships.add(ip);
+					scene.addModel(ip.getModel());
+					spawnIndex++;
+				}
+				break;
+			
+			case 3:
+				if (scroll >= 4.0f) {
+					IntroPopcorn ip = new IntroPopcorn(new Vector3f(-15.0f, 15.0f, 15.0f), false);
+					ip.start();
+					ships.add(ip);
+					scene.addModel(ip.getModel());
+					spawnIndex++;
+				}
+				break;
+			
+			case 4:
+				if (scroll >= 4.5f) {
+					IntroPopcorn ip = new IntroPopcorn(new Vector3f(-15.0f, 15.0f, 15.0f), false);
+					ip.start();
+					ships.add(ip);
+					scene.addModel(ip.getModel());
+					spawnIndex++;
+				}
+				break;
+			
+			case 5:
+				if (scroll >= 5.0f) {
+					IntroPopcorn ip = new IntroPopcorn(new Vector3f(-15.0f, 15.0f, 15.0f), false);
+					ip.start();
+					ships.add(ip);
+					scene.addModel(ip.getModel());
+					spawnIndex++;
+				}
+				break;
+			
+			case 6:
+				break;
+			
+			default:
+				System.out.println("TestArea instance: unknown spawnIndex value in updateLogic(): " + spawnIndex);
+			
+		}
 	}
 	
 	@Override

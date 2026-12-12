@@ -16,15 +16,16 @@ public class EntityList
 		availableIndices = new ArrayList<Integer>();
 	}
 	
-	public boolean add(Entity e)
+	public int add(Entity e)
 	{
 		if(highestIndex == entities.length)
-			return false;
+			return -1;
 		
 		if(availableIndices.size() == 0)
 		{
 			entities[highestIndex] = e;
 			highestIndex += 1;
+			return highestIndex - 1;
 		}
 		else
 		{
@@ -37,9 +38,9 @@ public class EntityList
 			
 			entities[lowestIndex] = e;
 			availableIndices.remove(Integer.valueOf(lowestIndex));
+			
+			return lowestIndex;
 		}
-		
-		return true;
 	}
 	
 	public boolean remove(Entity e)

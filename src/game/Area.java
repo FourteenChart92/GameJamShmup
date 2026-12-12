@@ -28,6 +28,7 @@ public abstract class Area
 	protected Player player;
 	protected float scroll;
 	protected float scrollSpeed;
+	protected short spawnIndex;
 	protected int rank;
 	protected Scene scene;
 	protected Decoder decoder;
