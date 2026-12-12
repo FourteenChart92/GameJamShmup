@@ -105,6 +105,9 @@ public abstract class Area
 				{
 					p.collidedShip();
 					player.takeDamage(p.damage);
+					
+					int sound = audio.loadSound("deathsound.ogg");
+					audio.playSound(sound);
 				}
 			}
 			else if(state == State.THREE)
@@ -115,6 +118,9 @@ public abstract class Area
 				{
 					p.collidedShip();
 					player.takeDamage(p.damage);
+					
+					int sound = audio.loadSound("deathsound.ogg");
+					audio.playSound(sound);
 				}
 			}
 			
@@ -157,6 +163,9 @@ public abstract class Area
 				
 				if(s2d.onLevel && s2d.colliding(player.get2D()))
 				{
+					int sound = audio.loadSound("deathsound.ogg");
+					audio.playSound(sound);
+					
 					player.takeDamage(100);
 				}
 			}
@@ -166,6 +175,9 @@ public abstract class Area
 				
 				if(s3d.colliding(player.get3D()))
 				{
+					int sound = audio.loadSound("deathsound.ogg");
+					audio.playSound(sound);
+					
 					player.takeDamage(100);
 				}
 			}
@@ -198,11 +210,11 @@ public abstract class Area
 			
 			if(state == State.TWO)
 			{
-				if(p.get2D().onLevel)
+				if(true)
 				{
 					Node node = p.getModel().getNode(p.getModel().getParentNode());
 					
-					node.getLocalTransform().translate(0.0f, -p.pos.y, 0.0f);
+					node.getLocalTransform().translate(0.0f, -p.pos.y / 2, 0.0f);
 				}
 			}
 			
@@ -274,12 +286,6 @@ public abstract class Area
 			{
 				p.stop();
 			}
-		}
-		
-		if(!player.isAlive())
-		{
-			int sound = audio.loadSound("deathsound.ogg");
-			audio.playSound(sound);
 		}
 	}
 	
