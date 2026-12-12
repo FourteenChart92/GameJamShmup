@@ -27,7 +27,7 @@ public class TestArea extends Area
 		
 		scene.addModel(player.getModel());
 		
-		TestEnemy te = new TestEnemy(new Vector3f(0.0f, 0.0f, 10.0f));
+		TestEnemy te = new TestEnemy(new Vector3f(0.0f, 0.0f, 17.5f + scroll));
 		te.start();
 		ships.add(te);
 		scene.addModel(te.getModel());

@@ -44,7 +44,11 @@ public class TestEnemy extends Ship {
 		if (lifeTime > 1.0f) {
 			lifeTime = 0.0f;
 			
-			bullet(new Vector3f(pos), new Vector3f(0.0f, (float) Math.toRadians(180), 0.0f), 1.0f, BulletType.TEST_BULLET);
+			bullet(
+				new Vector3f(pos),
+				pointTo(pos, player().getPos()),
+				25.0f, BulletType.TEST_BULLET
+			);
 		}
 		
 	}
@@ -55,7 +59,17 @@ class EnemyPath extends Path {
 	
 	@Override
 	public void getTime(Vector3f pos, Vector3f rot, double dt) {
-		pos.set((float) Math.sin(getT()) * 10.0f, (float) Math.cos(getT()) * 10.0f, (float) Math.sin(getT() / 5) * 10.0f);
+		
+		if (getT() < 1.0) {
+			
+			pos.z -= (1.0 - getT()) * 20 * dt;
+			
+		} else if (getT() < 3.0) {} else if (pos.z > 30.0) {pos.z = -100;} else {
+			
+			pos.z += (getT() - 3.0) * 20 * dt;
+			
+		}
+		
 	}
 	
 }

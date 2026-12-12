@@ -21,6 +21,7 @@ public class Game
 	static Scene scene;
 	static Area area;
 	static AudioMedium audio;
+	static Player player;
 	
 	public static Scene scene()
 	{
@@ -67,6 +68,11 @@ public class Game
 		return scene.camera;
 	}
 	
+	public static Player player()
+	{
+		return player;
+	}
+	
 	public static float scroll()
 	{
 		return area.scroll;
@@ -91,5 +97,10 @@ public class Game
 	public static void setAudio(AudioMedium aaudio)
 	{
 		audio = aaudio;
+	}
+	
+	public static void setPlayer(Player pplayer)
+	{
+		player = pplayer;
 	}
 }

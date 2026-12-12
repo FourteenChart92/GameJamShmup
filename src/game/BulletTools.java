@@ -6,6 +6,8 @@ import game.Projectile;
 
 import data.entities.projectiles.*;
 
+import java.lang.Math;
+
 import static game.Game.*;
 
 public class BulletTools {
@@ -36,6 +38,15 @@ public class BulletTools {
 		projectiles().add(bullet);
 		scene().addModel(bullet.getModel());
 		
+	}
+	
+	public static Vector3f pointTo(Vector3f a, Vector3f b) {
+		Vector3f normalized = new Vector3f(b).sub(a).normalize();
+		return new Vector3f((float) -Math.asin(normalized.y), (float) Math.atan2(normalized.x, normalized.z), 0.0f);
+	}
+	
+	public static float pointTo(Vector2f a, Vector2f b) {
+		return (float) Math.atan2(b.x - a.x, b.y - a.y);
 	}
 	
 }

@@ -55,6 +55,7 @@ public abstract class Area
 		scene = scene();
 		decoder = decoder();
 		camera = camera();
+		Game.setPlayer(player);
 	}
 	
 	public void update(double dt)
