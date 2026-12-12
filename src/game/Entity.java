@@ -37,7 +37,11 @@ public abstract class Entity
 		timeLeft = 0.0;
 	}
 	
-	public void start() { isAlive = true; }
+	public void start() 
+	{
+		isAlive = true;
+		scene().addModel(model);
+	}
 	
 	public void stop()
 	{

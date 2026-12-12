@@ -24,7 +24,6 @@ public class TestArea extends Area
 	{
 		super(new Player(new Vector3f(0.0f, 0.0f, -15.0f)), 50, 50, 50);
 		player.start();
-		scene.addModel(player.getModel());
 		
 		scrollSpeed = 1.0f;
 	}

@@ -36,14 +36,12 @@ public class STGTools {
 		
 		bullet.start();
 		projectiles().add(bullet);
-		scene().addModel(bullet.getModel());
 		
 	}
 	
 	public static void ship(Ship ship) {
 		ship.start();
 		ships().add(ship);
-		scene().addModel(ship.getModel());
 	}
 	
 	public static Vector3f pointTo(Vector3f a, Vector3f b) {
