@@ -97,7 +97,7 @@ public class Player extends Ship
 		playerProjectiles().add(p);
 		scene().addModel(p.getModel());
 		
-		shotCooldown = 0.5;
+		shotCooldown = 0.1;
 		
 		switch(currentDanger)
 		{

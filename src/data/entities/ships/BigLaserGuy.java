@@ -33,41 +33,45 @@ public class BigLaserGuy extends Ship {
 		
 		this.pos = pos;
 		
-		laserA = new Laser(pos, new Vector3f(0.0f, (float) Math.toRadians(135), 0.0f), new Vector3f(10.0f, 10.0f, 0.0f));
-		laserB = new Laser(pos, new Vector3f(0.0f, (float) Math.toRadians(225), 0.0f), new Vector3f(10.0f, 10.0f, 0.0f));
-		laserA.start(); laserB.start();
-		projectiles().add(laserA); projectiles().add(laserB);
+		this.path = new BigLaserGuyPath();
 		
-		this.path = new BigLaserGuyPath(laserA, laserB);
+		Vector3f direction = pointTo(pos, player().getPos());
+		
+		pitch = direction.x;
+		yaw = (float) Math.toRadians(90.0f);
 		
 		model.setAnimation(new BigLaserGuyAnimation(pos));
 		
 	}
 	
+	double shotCooldown = 0.0;
+	float pitch, yaw;
+	
 	@Override
-	public void updateLogic(double dt) {}
+	public void updateLogic(double dt)
+	{
+		if(shotCooldown <= 0.0)
+		{
+			yaw += 0.025f;
+			bullet(new Vector3f(pos), new Vector3f(pitch, yaw, 0.0f), 30.0f, BulletType.TEST_BULLET);
+			bullet(new Vector3f(pos), new Vector3f(pitch, (float) (2 * Math.PI) - yaw, 0.0f), 30.0f, BulletType.TEST_BULLET);
+			
+			shotCooldown = 0.025;
+		}
+		else shotCooldown -= dt;
+	}
 	
 }
 
 class BigLaserGuyPath extends Path {
 	
-	Laser laserA, laserB;
-	
-	public BigLaserGuyPath(Laser laserA, Laser laserB) {
-		this.laserA = laserA;
-		this.laserB = laserB;
+	public BigLaserGuyPath() {
+		super();
 	}
 	
 	@Override
 	public void getTime(Vector3f pos, Vector3f rot, double dt) {
-		laserA.setPos(pos);
-		laserB.setPos(pos);
-		
-		laserA.getRot().add(0.0f, 0.025f, 0.0f);
-		laserB.getRot().sub(0.0f, 0.025f, 0.0f);
-		
-		laserA.getSize().add(0.0f, 0.0f, 0.1f);
-		laserB.getSize().add(0.0f, 0.0f, 0.1f);
+		if (t < 5.0) pos.z += scrollSpeed() * dt;
 	}
 	
 }

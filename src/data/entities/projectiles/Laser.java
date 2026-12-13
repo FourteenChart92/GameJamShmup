@@ -50,14 +50,7 @@ public class Laser extends Projectile {
 	@Override
 	public void updateLogic(double dt)
 	{
-		Hitbox2D hitbox2d = entity2d.getHitbox();
-		hitbox2d.w = size.x;
-		hitbox2d.h = size.z;
 		
-		Hitbox3D hitbox3d = entity3d.getHitbox();
-		hitbox3d.w = size.x;
-		hitbox3d.h = size.y;
-		hitbox3d.d = size.z;
 	}
 	
 }
