@@ -57,4 +57,14 @@ public class STGTools {
 		return (float) Math.atan2(b.x - a.x, b.y - a.y);
 	}
 	
+	public static Vector3f dirToAngles(Vector3f dir)
+	{
+		return new Vector3f((float) -Math.asin(dir.y), (float) Math.atan2(dir.z, dir.x), 0.0f);
+	}
+	
+	public static Vector3f anglesToDir(Vector3f angles)
+	{
+		return new Vector3f((float) (Math.cos(angles.y) * Math.cos(angles.x)), (float) -Math.sin(angles.x), (float) (Math.sin(angles.y) * Math.cos(angles.x)));
+	}
+	
 }
