@@ -8,6 +8,8 @@ import game.*;
 import game.two.*;
 import game.three.*;
 
+import java.lang.Math;
+
 import static game.Game.*;
 import static game.STGTools.*;
 
@@ -15,7 +17,7 @@ public class DirBullet extends Projectile
 {
 	public DirBullet(Vector3f pos, Vector3f rot, int w, int h, int d, float velocity, int damage, boolean piercing, Model3D model)
 	{
-		super(null, null, null, model, damage, piercing);
+		super(null, null, model, null, damage, piercing);
 		
 		Vector3f rotAngles = new Vector3f(0.0f);
 		rotAngles.y = (float) Math.atan2(rot.z, rot.x);
@@ -24,6 +26,9 @@ public class DirBullet extends Projectile
 		entity2d = new Entity2D(new Vector2f(pos.x, pos.z), new Hitbox2D(new Vector2f(pos.x, pos.z), rotAngles.y, w, d));
 		//entity3d = new Entity3D(pos, rotAngles, )
 	}
+	
+	@Override
+	public void updateLogic(double dt) {}
 }
 
 class DirPath extends Path
@@ -67,5 +72,7 @@ class DirAnimation extends Animation
 		{
 			return new Matrix4f().translate(pos).rotate(rot.x, 1.0f, 0.0f, 0.0f).rotate(rot.y, 0.0f, 1.0f, 0.0f).rotate(rot.z, 0.0f, 0.0f, 1.0f);
 		}
+		
+		return new Matrix4f();
 	}
 }

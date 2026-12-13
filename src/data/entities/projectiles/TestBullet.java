@@ -74,7 +74,7 @@ class TestBulletAnimation extends Animation {
 	@Override
 	public Matrix4f getTransform(String name) {
 		if (name.equals("container"))
-			return new Matrix4f().translate(pos).rotate(rot.x, 1.0f, 0.0f, 0.0f).rotate(rot.y, 0.0f, 1.0f, 0.0f).rotate(rot.z, 0.0f, 0.0f, 1.0f).scale(1.0f, 1.0f, 1.0f);
+			return new Matrix4f().translate(pos).rotate(rot.x, 1.0f, 0.0f, 0.0f).rotate(rot.y, 0.0f, 1.0f, 0.0f).rotate(rot.z, 0.0f, 0.0f, 1.0f);
 		
 		return new Matrix4f();
 	}

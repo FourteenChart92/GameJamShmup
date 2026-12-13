@@ -14,7 +14,8 @@ public class STGTools {
 	
 	public enum BulletType {
 		
-		TEST_BULLET
+		TEST_BULLET,
+		DIR_BULLET
 		
 	}
 	
@@ -27,6 +28,9 @@ public class STGTools {
 			case TEST_BULLET:
 				bullet = new TestBullet(pos, rot, speed);
 				break;
+			
+			// case DIR_BULLET:
+				// bullet = new DirBullet();
 			
 			default:
 				bullet = new TestBullet(pos, rot, speed); // Replace this with anything, just make sure you give bullet a value

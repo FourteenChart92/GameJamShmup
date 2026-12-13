@@ -79,6 +79,13 @@ public class TestArea extends Area
 				break;
 			
 			case 6:
+				if (scroll >= 8.0f) {
+					ship(new BigLaserGuy(new Vector3f(0.0f, 0.0f, 15.0f)));
+					spawnIndex++;
+				}
+				break;
+			
+			case 7:
 				break;
 			
 			default:
