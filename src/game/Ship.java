@@ -12,7 +12,6 @@ public abstract class Ship extends Entity
 	public Ship(Entity2D entity2d, Entity3D entity3d, Model3D model, Path path, int health)
 	{
 		super(entity2d, entity3d, model, path);
-		
 		this.health = health;
 	}
 	

@@ -21,9 +21,9 @@ public class TestBullet extends Projectile {
 		super(
 			new Entity2D(
 				new Vector2f(pos.x, pos.z),
-				new Hitbox2D(new Vector2f(pos.x, pos.z), rot.y, 0.5f, 0.5f)
+				new Hitbox2D[] {new Hitbox2D(new Vector2f(pos.x, pos.z), new Vector2f(0.0f), rot.y, 0.5f, 0.5f)}
 			),
-			new Entity3D(pos, new Hitbox3D(pos, rot, 0.5f, 0.5f, 0.5f)),
+			new Entity3D(pos, new Hitbox3D[] {new Hitbox3D(pos, new Vector3f(0.0f), rot, 0.5f, 0.5f, 0.5f)}),
 			decoder().importModel("container/container.rsr"),
 			null, 10, false
 		);

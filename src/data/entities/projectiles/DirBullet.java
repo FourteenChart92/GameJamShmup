@@ -23,7 +23,7 @@ public class DirBullet extends Projectile
 		rotAngles.y = (float) Math.atan2(rot.z, rot.x);
 		rotAngles.x = (float) -Math.asin(rot.y);
 		
-		entity2d = new Entity2D(new Vector2f(pos.x, pos.z), new Hitbox2D(new Vector2f(pos.x, pos.z), rotAngles.y, w, d));
+		entity2d = new Entity2D(new Vector2f(pos.x, pos.z), new Hitbox2D[] {new Hitbox2D(new Vector2f(pos.x, pos.z), new Vector2f(0.0f), rotAngles.y, w, h)});
 		//entity3d = new Entity3D(pos, rotAngles, )
 	}
 	

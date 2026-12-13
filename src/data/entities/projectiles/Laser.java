@@ -19,9 +19,9 @@ public class Laser extends Projectile {
 		super(
 			new Entity2D(
 				new Vector2f(pos.x, pos.z),
-				new Hitbox2D(new Vector2f(pos.x, pos.z), rot.y, size.x, size.z)
+				new Hitbox2D[] {new Hitbox2D(new Vector2f(pos.x, pos.z), new Vector2f(0.0f), rot.y, size.x, size.z)}
 			),
-			new Entity3D(pos, new Hitbox3D(new Vector3f(pos.x, pos.y, pos.z), rot, size.x, size.y, size.z)),
+			new Entity3D(pos, new Hitbox3D[] {new Hitbox3D(new Vector3f(pos.x, pos.y, pos.z), new Vector3f(0.0f), rot, size.x, size.y, size.z)}),
 			decoder().importModel("container/container.rsr"),
 			new LaserPath(), 10, true
 		);

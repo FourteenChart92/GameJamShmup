@@ -6,12 +6,13 @@ import java.lang.Math;
 
 public class Hitbox3D
 {
-	public Vector3f pos, rot;
+	public Vector3f pos, rot, offset;
 	public float w, h, d;
 	
-	public Hitbox3D(Vector3f pos, Vector3f rot, float w, float h, float d)
+	public Hitbox3D(Vector3f pos, Vector3f offset, Vector3f rot, float w, float h, float d)
 	{
 		this.pos = pos;
+		this.offset = offset;
 		this.rot = rot;
 		this.w = w;
 		this.h = h;

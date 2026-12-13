@@ -24,9 +24,9 @@ public class BigLaserGuy extends Ship {
 		super(
 			new Entity2D(
 				new Vector2f(pos.x, pos.z),
-				new Hitbox2D(new Vector2f(pos.x, pos.z), 0.0f, 35.0f, 25.0f)
+				new Hitbox2D[] {new Hitbox2D(new Vector2f(pos.x, pos.z), new Vector2f(0.0f), 0.0f, 18.0f, 18.0f)}
 			),
-			new Entity3D(pos, new Hitbox3D(pos, new Vector3f(0.0f), 35.0f, 35.0f, 25.0f)),
+			new Entity3D(pos, new Hitbox3D[] {new Hitbox3D(pos, new Vector3f(0.0f), new Vector3f(0.0f), 18.0f, 18.0f, 10.0f)}),
 			decoder().importModel("popcorn/popcorn.rsr"),
 			null, 1000
 		);
@@ -60,7 +60,6 @@ class BigLaserGuyPath extends Path {
 	
 	@Override
 	public void getTime(Vector3f pos, Vector3f rot, double dt) {
-		
 		laserA.setPos(pos);
 		laserB.setPos(pos);
 		

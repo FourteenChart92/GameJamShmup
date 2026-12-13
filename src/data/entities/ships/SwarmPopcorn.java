@@ -24,9 +24,9 @@ public class SwarmPopcorn extends Ship {
 		super(
 			new Entity2D(
 				new Vector2f(pos.x, pos.z),
-				new Hitbox2D(new Vector2f(pos.x, pos.z), 0.0f, 5.0f, 5.0f)
+				new Hitbox2D[] {new Hitbox2D(new Vector2f(pos.x, pos.z), new Vector2f(0.0f), 0.0f, 5.0f, 5.0f)}
 			),
-			new Entity3D(pos, new Hitbox3D(pos, new Vector3f(0.0f), 5.0f, 5.0f, 1.5f)),
+			new Entity3D(pos, new Hitbox3D[] {new Hitbox3D(pos, new Vector3f(0.0f), new Vector3f(0.0f), 5.0f, 5.0f, 1.5f)}),
 			decoder().importModel("popcorn/popcorn.rsr"),
 			new SwarmPopcornPath(), 1
 		);

@@ -6,10 +6,10 @@ import java.lang.Math;
 
 public class Hitbox2D
 {
-	public Vector2f pos;
+	public Vector2f pos, offset;
 	public float w, h, r;
 	
-	public Hitbox2D(Vector2f pos, float r, float w, float h)
+	public Hitbox2D(Vector2f pos, Vector2f offset, float r, float w, float h)
 	{
 		this.pos = pos;
 		this.r = r;

@@ -6,18 +6,18 @@ public class Entity2D
 {
 	public boolean onLevel;
 	Vector2f pos;
-	Hitbox2D hitbox;
+	Hitbox2D[] hitboxes;
 	
-	public Entity2D(Vector2f pos, Hitbox2D hitbox)
+	public Entity2D(Vector2f pos, Hitbox2D[] hitboxes)
 	{
 		this.onLevel = true;
 		this.pos = pos;
-		this.hitbox = hitbox;
+		this.hitboxes = hitboxes;
 	}
 	
-	public Hitbox2D getHitbox()
+	public Hitbox2D[] getHitboxes()
 	{
-		return hitbox;
+		return hitboxes;
 	}
 	
 	public void updatePos(Vector3f pos, Vector3f rot)
@@ -25,12 +25,21 @@ public class Entity2D
 		this.pos.x = pos.x;
 		this.pos.y = pos.z;
 		
-		hitbox.pos = this.pos;
-		hitbox.r = rot.y;
+		for (Hitbox2D hitbox : hitboxes) {
+			hitbox.pos = new Vector2f(this.pos).add(hitbox.offset);
+			hitbox.r = rot.y;
+		}
 	}
 	
 	public boolean colliding(Entity2D other)
 	{
-		return hitbox.colliding(other.hitbox);
+		for (Hitbox2D hitbox : hitboxes) {
+			for (Hitbox2D oHit : other.hitboxes) {
+				if (hitbox.colliding(oHit))
+					return true;
+			}
+		}
+		
+		return false;
 	}
 }

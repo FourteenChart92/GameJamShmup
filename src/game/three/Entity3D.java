@@ -5,29 +5,38 @@ import org.joml.*;
 public class Entity3D
 {
 	Vector3f pos;
-	Hitbox3D hitbox;
+	Hitbox3D[] hitboxes;
 	
-	public Entity3D(Vector3f pos, Hitbox3D hitbox)
+	public Entity3D(Vector3f pos, Hitbox3D[] hitboxes)
 	{
 		this.pos = pos;
-		this.hitbox = hitbox;
+		this.hitboxes = hitboxes;
 	}
 	
-	public Hitbox3D getHitbox()
+	public Hitbox3D[] getHitboxes()
 	{
-		return hitbox;
+		return hitboxes;
 	}
 	
 	public void updatePos(Vector3f pos, Vector3f rot)
 	{
 		this.pos = pos;
 		
-		hitbox.pos = this.pos;
-		hitbox.rot = rot;
+		for (Hitbox3D hitbox : hitboxes) {
+			hitbox.pos = new Vector3f(this.pos).add(hitbox.offset);
+			hitbox.rot = rot;
+		}
 	}
 	
 	public boolean colliding(Entity3D other)
 	{
-		return hitbox.colliding(other.hitbox);
+		for (Hitbox3D hitbox : hitboxes) {
+			for (Hitbox3D oHit : other.hitboxes) {
+				if (hitbox.colliding(oHit))
+					return true;
+			}
+		}
+		
+		return false;
 	}
 }

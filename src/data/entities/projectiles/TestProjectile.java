@@ -14,7 +14,7 @@ public class TestProjectile extends Projectile
 {
 	public TestProjectile(Vector3f pos)
 	{
-		super(new Entity2D(new Vector2f(pos.x, pos.z), new Hitbox2D(new Vector2f(pos.x, pos.z), 0.0f, 2.5f, 5.0f)), new Entity3D(pos, new Hitbox3D(pos, new Vector3f(0.0f), 2.5f, 2.5f, 5.0f)), decoder().importModel("container/container.rsr"), new TestPath(), 10, false);
+		super(new Entity2D(new Vector2f(pos.x, pos.z), new Hitbox2D[] {new Hitbox2D(new Vector2f(pos.x, pos.z), new Vector2f(0.0f), 0.0f, 2.5f, 5.0f)}), new Entity3D(pos, new Hitbox3D[] {new Hitbox3D(pos, new Vector3f(0.0f), new Vector3f(0.0f), 2.5f, 2.5f, 5.0f)}), decoder().importModel("container/container.rsr"), new TestPath(), 10, false);
 		
 		this.pos = pos;
 		model.setAnimation(new TestAnimation(pos));
