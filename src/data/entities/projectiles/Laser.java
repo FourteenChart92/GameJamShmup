@@ -35,11 +35,11 @@ public class Laser extends Projectile {
 		
 	}
 	
-	public void setPos(Vector3f pos) {this.pos = pos;}
+	public void setPos(Vector3f pos) {this.pos.set(pos);}
 	
-	public void setRot(Vector3f rot) {this.rot = rot;}
+	public void setRot(Vector3f rot) {this.rot.set(rot);}
 	
-	public void setSize(Vector3f size) {this.size = size;}
+	public void setSize(Vector3f size) {this.size.set(size);}
 	
 	public Vector3f getPos() {return pos;}
 	
@@ -48,7 +48,17 @@ public class Laser extends Projectile {
 	public Vector3f getSize() {return size;}
 	
 	@Override
-	public void updateLogic(double dt) {}
+	public void updateLogic(double dt)
+	{
+		Hitbox2D hitbox2d = entity2d.getHitbox();
+		hitbox2d.w = size.x;
+		hitbox2d.h = size.z;
+		
+		Hitbox3D hitbox3d = entity3d.getHitbox();
+		hitbox3d.w = size.x;
+		hitbox3d.h = size.y;
+		hitbox3d.d = size.z;
+	}
 	
 }
 
@@ -57,7 +67,10 @@ class LaserPath extends Path {
 	public LaserPath() {super();}
 	
 	@Override
-	public void getTime(Vector3f pos, Vector3f rot, double dt) {}
+	public void getTime(Vector3f pos, Vector3f rot, double dt)
+	{
+		
+	}
 	
 }
 
