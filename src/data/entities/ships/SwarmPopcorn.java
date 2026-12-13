@@ -42,9 +42,9 @@ public class SwarmPopcorn extends Ship {
 		
 		lifeTime += dt;
 			
-		if (lifeTime > 0.75f) {
+		if (lifeTime > 1.0f) {
 			
-			lifeTime -= 0.75f;
+			lifeTime -= 1.0f;
 			
 			bullet(new Vector3f(pos.x, pos.y, pos.z), new Vector3f(0.0f, (float) Math.toRadians(180), 0.0f), 30.0f, BulletType.TEST_BULLET);
 			
@@ -59,14 +59,12 @@ public class SwarmPopcorn extends Ship {
 
 class SwarmPopcornPath extends Path {
 	
-	float roll = 1.0f;
-	
 	public SwarmPopcornPath() {super();}
 	
 	@Override
 	public void getTime(Vector3f pos, Vector3f rot, double dt) {
 		
-		pos.z -= 0.2f;
+		pos.z -= 20.0f * dt;
 		
 	}
 	
@@ -75,7 +73,6 @@ class SwarmPopcornPath extends Path {
 class SwarmPopcornAnimation extends Animation {
 	
 	Vector3f pos;
-	Vector3f rot;
 	
 	public SwarmPopcornAnimation(Vector3f pos) {
 		super(null, Double.MAX_VALUE);

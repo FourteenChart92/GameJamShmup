@@ -12,6 +12,7 @@ public class Hitbox2D
 	public Hitbox2D(Vector2f pos, Vector2f offset, float r, float w, float h)
 	{
 		this.pos = pos;
+		this.offset = offset;
 		this.r = r;
 		this.w = w;
 		this.h = h;

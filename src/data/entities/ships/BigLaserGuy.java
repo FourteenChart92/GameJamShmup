@@ -17,8 +17,6 @@ import static game.STGTools.*;
 
 public class BigLaserGuy extends Ship {
 	
-	Laser laserA, laserB;
-	
 	public BigLaserGuy(Vector3f pos) {
 		
 		super(
@@ -28,17 +26,10 @@ public class BigLaserGuy extends Ship {
 			),
 			new Entity3D(pos, new Hitbox3D[] {new Hitbox3D(pos, new Vector3f(0.0f), new Vector3f(0.0f), 18.0f, 18.0f, 10.0f)}),
 			decoder().importModel("popcorn/popcorn.rsr"),
-			null, 1000
+			new BigLaserGuyPath(), 1000
 		);
 		
 		this.pos = pos;
-		
-		laserA = new Laser(pos, new Vector3f(0.0f, (float) Math.toRadians(135), 0.0f), new Vector3f(10.0f, 10.0f, 0.0f));
-		laserB = new Laser(pos, new Vector3f(0.0f, (float) Math.toRadians(225), 0.0f), new Vector3f(10.0f, 10.0f, 0.0f));
-		laserA.start(); laserB.start();
-		projectiles().add(laserA); projectiles().add(laserB);
-		
-		this.path = new BigLaserGuyPath(laserA, laserB);
 		
 		model.setAnimation(new BigLaserGuyAnimation(pos));
 		
@@ -51,24 +42,8 @@ public class BigLaserGuy extends Ship {
 
 class BigLaserGuyPath extends Path {
 	
-	Laser laserA, laserB;
-	
-	public BigLaserGuyPath(Laser laserA, Laser laserB) {
-		this.laserA = laserA;
-		this.laserB = laserB;
-	}
-	
 	@Override
-	public void getTime(Vector3f pos, Vector3f rot, double dt) {
-		laserA.setPos(pos);
-		laserB.setPos(pos);
-		
-		laserA.getRot().add(0.0f, 0.025f, 0.0f);
-		laserB.getRot().sub(0.0f, 0.025f, 0.0f);
-		
-		laserA.getSize().add(0.0f, 0.0f, 0.1f);
-		laserB.getSize().add(0.0f, 0.0f, 0.1f);
-	}
+	public void getTime(Vector3f pos, Vector3f rot, double dt) {}
 	
 }
 
