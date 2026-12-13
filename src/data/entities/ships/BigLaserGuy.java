@@ -17,8 +17,6 @@ import static game.STGTools.*;
 
 public class BigLaserGuy extends Ship {
 	
-	Laser laserA, laserB;
-	
 	public BigLaserGuy(Vector3f pos) {
 		
 		super(
@@ -28,7 +26,7 @@ public class BigLaserGuy extends Ship {
 			),
 			new Entity3D(pos, new Hitbox3D[] {new Hitbox3D(pos, new Vector3f(0.0f), new Vector3f(0.0f), 18.0f, 18.0f, 10.0f)}),
 			decoder().importModel("popcorn/popcorn.rsr"),
-			null, 1000
+			new BigLaserGuyPath(), 1000
 		);
 		
 		this.pos = pos;

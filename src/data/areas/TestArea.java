@@ -13,6 +13,8 @@ import game.three.*;
 
 import data.entities.ships.*;
 
+import java.util.Random;
+
 import static org.lwjgl.glfw.GLFW.*;
 
 import static game.Game.*;
@@ -20,6 +22,9 @@ import static game.STGTools.*;
 
 public class TestArea extends Area
 {
+	Random ran;
+	float timer;
+	
 	public TestArea()
 	{
 		super(new Player(new Vector3f(0.0f, 0.0f, -15.0f)), 100, 500, 200);
@@ -28,6 +33,7 @@ public class TestArea extends Area
 		scroll = 5.0f;
 		spawnIndex = 6;
 		scrollSpeed = 1.0f;
+		ran = new Random();
 	}
 	
 	@Override
@@ -83,11 +89,24 @@ public class TestArea extends Area
 			case 6:
 				if (scroll >= 8.0f) {
 					ship(new BigLaserGuy(new Vector3f(0.0f, -5.0f, 15.0f)));
+					timer = 0.0f;
 					spawnIndex++;
 				}
 				break;
 			
 			case 7:
+				if (scroll >= 15.0f) {
+					spawnIndex++;
+				} else {
+					timer += dt;
+					if (timer >= 0.25f) {
+						timer -= 0.25f;
+						ship(new SwarmPopcorn(new Vector3f((ran.nextFloat() * 50) - 25, (ran.nextFloat() * 28) - 14, 17.5f + scroll)));
+					}
+				}
+				break;
+			
+			case 8:
 				break;
 			
 			default:
