@@ -26,15 +26,16 @@ public class BigLaserGuy extends Ship {
 				new Vector2f(pos.x, pos.z),
 				new Hitbox2D(new Vector2f(pos.x, pos.z), 0.0f, 35.0f, 25.0f)
 			),
-			new Entity3D(pos, new Hitbox3D(pos, new Vector3f(0.0f), 35.0f, 35.0f, 25.0f)),
+			new Entity3D(pos, new Hitbox3D(pos, new Vector3f(0.0f), 5.0f, 5.0f, 5.0f)),
 			decoder().importModel("popcorn/popcorn.rsr"),
 			null, 1000
 		);
 		
 		this.pos = pos;
 		
-		laserA = new Laser(pos, new Vector3f(0.0f, (float) Math.toRadians(135), 0.0f), new Vector3f(10.0f, 10.0f, 0.0f));
-		laserB = new Laser(pos, new Vector3f(0.0f, (float) Math.toRadians(225), 0.0f), new Vector3f(10.0f, 10.0f, 0.0f));
+		float pitch = -pointTo(pos, player().getPos()).x;
+		laserA = new Laser(pos, new Vector3f(pitch, (float) Math.toRadians(90), 0.0f), new Vector3f(2.5f, 2.5f, 40.0f));
+		laserB = new Laser(pos, new Vector3f(pitch, (float) Math.toRadians(-90), 0.0f), new Vector3f(2.5f, 2.5f, 40.0f));
 		laserA.start(); laserB.start();
 		projectiles().add(laserA); projectiles().add(laserB);
 		
@@ -61,14 +62,8 @@ class BigLaserGuyPath extends Path {
 	@Override
 	public void getTime(Vector3f pos, Vector3f rot, double dt) {
 		
-		laserA.setPos(pos);
-		laserB.setPos(pos);
+		if (t < 5.0) pos.z += scrollSpeed() * dt;
 		
-		laserA.getRot().add(0.0f, 0.025f, 0.0f);
-		laserB.getRot().sub(0.0f, 0.025f, 0.0f);
-		
-		laserA.getSize().add(0.0f, 0.0f, 0.1f);
-		laserB.getSize().add(0.0f, 0.0f, 0.1f);
 	}
 	
 }
