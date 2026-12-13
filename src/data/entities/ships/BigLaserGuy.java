@@ -22,10 +22,10 @@ public class BigLaserGuy extends Ship {
 		super(
 			new Entity2D(
 				new Vector2f(pos.x, pos.z),
-				new Hitbox2D[] {new Hitbox2D(new Vector2f(pos.x, pos.z), new Vector2f(0.0f), 0.0f, 18.0f, 18.0f)}
+				new Hitbox2D[] {new Hitbox2D(new Vector2f(pos.x, pos.z), new Vector2f(0.0f), 4.5f, 3.0f, 12.0f)}
 			),
-			new Entity3D(pos, new Hitbox3D[] {new Hitbox3D(pos, new Vector3f(0.0f), new Vector3f(0.0f), 18.0f, 18.0f, 10.0f)}),
-			decoder().importModel("popcorn/popcorn.rsr"),
+			new Entity3D(pos, new Hitbox3D[] {new Hitbox3D(pos, new Vector3f(0.0f), new Vector3f(0.0f, -1.0f, 0.0f), 4.5f, 3.0f, 12.0f)}),
+			decoder().importModel("biglaserguy/biglaserguy.rsr"),
 			new BigLaserGuyPath(), 1000
 		);
 		
@@ -86,8 +86,8 @@ class BigLaserGuyAnimation extends Animation {
 	@Override
 	public Matrix4f getTransform(String name) {
 		
-		if (name.equals("popcorn"))
-			return new Matrix4f().translate(pos).rotate((float) Math.PI, 0.0f, 1.0f, 0.0f).scale(5.0f, 5.0f, 5.0f);
+		if (name.equals("biglaserguy"))
+			return new Matrix4f().translate(pos).rotate((float) Math.PI, 0.0f, 1.0f, 0.0f);
 		
 		return new Matrix4f();
 		

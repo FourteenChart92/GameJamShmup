@@ -30,8 +30,8 @@ public class TestArea extends Area
 		super(new Player(new Vector3f(0.0f, 0.0f, -15.0f)), 100, 500, 200);
 		player.start();
 		
-		scroll = 5.0f;
-		spawnIndex = 6;
+		scroll = 0.0f;
+		spawnIndex = 0;
 		scrollSpeed = 1.0f;
 		ran = new Random();
 	}
@@ -89,7 +89,7 @@ public class TestArea extends Area
 			case 6:
 				if (scroll >= 8.0f) {
 					ship(new BigLaserGuy(new Vector3f(0.0f, -5.0f, 15.0f)));
-					timer = 0.0f;
+					timer = -2.5f;
 					spawnIndex++;
 				}
 				break;
